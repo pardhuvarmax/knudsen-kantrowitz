@@ -73,7 +73,7 @@ If 𝒟 > 1 the inlet starts more easily than the classical limit says. If 𝒟 
 
 - **𝒟_v** is the viscous part. The first term in the bracket is the gain from cooling, the second is friction, which slip relieves.
 - **𝒟_m** is the molecular part, transmission without collisions.
-- The two are bridged around Kn = 0.80.
+- The two are bridged around Kn = 0.80. Above Kn = 100, 𝒟 = 𝒟_m.
 
 | Constant | Value | Bootstrap sd | Meaning |
 |---|---|---|---|
@@ -312,7 +312,7 @@ Against the observed starting limit the formula is within 5.2% (cold 0.625 / 0.6
 - **It does not contain the restart.** For the inlet above it predicts the loss of starting but no recovery. Do not use it to look for a window.
 - **Narrow throats**, η < 0.4: errors reach 12%.
 - **Below Kn = 0.01** it is an extrapolation. Its neutral wall tends to 0.21, theory gives 0.145.
-- **Far above Kn = 100** the viscous exponential outgrows the bridge and the value is meaningless. From Kn = 10 to 100 it stays within 4% of the molecular value for Λ up to 2.3. Beyond that use 𝒟_m alone.
+- **Very high Kn** is closed by hand. On a cold wall the viscous exponential would in the end outgrow the bridge, so the formula switches to 𝒟_m above Kn = 100. From Kn = 10 to 100 it stays within 4% of 𝒟_m for Λ up to 2.3.
 
 ## The solver
 

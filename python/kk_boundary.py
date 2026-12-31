@@ -21,6 +21,8 @@ def eta_k(M):
 
 def discharge(M, Kn, eta, Lam, tau, sigma):
     """Discharge factor of the unstarted inlet: actual / inviscid choked mass flow."""
+    if Kn > 100:  # molecular limit; the viscous exponential would outgrow the bridge far beyond this
+        return eta_k(M) * eta ** (E * sigma - 1)
     x = sqrt(Lam * Kn) / eta
     slip = 1 + C * (2 - sigma) / sigma * sqrt(Kn / eta)
     d_v = exp(x * (A * (1 - tau) - B * tau / slip))

@@ -30,8 +30,11 @@ def test_worked_example():
 
 def test_limits_of_the_formula():
     assert kk.discharge(6, 1e-12, 0.5, 1.3, 0.875, 1) == pytest.approx(1, abs=1e-5)  # Kantrowitz as Kn -> 0
-    # close to the molecular value at Kn = 30; far beyond that the viscous exponential would outgrow the bridge
-    assert kk.discharge(6, 30, 0.5, 1.3, 0.875, 1) == pytest.approx(kk.eta_k(6) * 0.5 ** (0.85 - 1), rel=0.01)
+    for tau in (0.15, 0.875):
+        molecular = kk.eta_k(6) * 0.5 ** (0.85 - 1)
+        for Kn in (1e3, 1e6):
+            assert kk.discharge(6, Kn, 0.5, 1.3, tau, 1) == pytest.approx(molecular)
+        assert kk.discharge(6, 100, 0.5, 2.3, tau, 1) == pytest.approx(molecular, rel=0.03)
     assert kk.boundary(6, 1.0, 1.3, 0.875, 1) is None  # hot diffuse wall: nothing starts above Kn = 0.9
 
 

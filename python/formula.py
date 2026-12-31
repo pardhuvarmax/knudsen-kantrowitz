@@ -28,7 +28,8 @@ def D(M, Kn, eta, al, tau, sig, p=FROZEN, Lt=0.3):
     x = np.sqrt((al + Lt) * Kn) / eta
     dv = np.exp(x * (A * (1 - tau) - B * tau / (1 + Cc * s * np.sqrt(Kn / eta))))
     z = (Kn / k0) ** 2
-    return (dv + z * K(M) * eta ** (E * sig - 1)) / (1 + z)
+    dm = K(M) * eta ** (E * sig - 1)
+    return np.where(np.asarray(Kn) > 100, dm, (dv + z * dm) / (1 + z))
 
 
 def cap(M, Kn, eta, *a, **k):

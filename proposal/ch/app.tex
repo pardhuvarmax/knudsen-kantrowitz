@@ -61,6 +61,7 @@ def eta_K(M):                      # Kantrowitz limit, gamma = 1.4
     return M2 * (1.2 / (1 + .2*M2*M2))**3
 
 def discharge(M, Kn, eta, Lam, tau, sigma):
+    if Kn > 100: return eta_K(M) * eta**(E*sigma - 1)   # molecular limit
     x = sqrt(Lam*Kn) / eta
     slip = 1 + C * (2 - sigma)/sigma * sqrt(Kn/eta)
     Dv = exp(x * (A*(1 - tau) - B*tau/slip))
