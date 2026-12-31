@@ -1,0 +1,1 @@
+../data/runs/X_m1_M6_K0.2_e0.72_a2_t0.875_s0.3 mode 1 M 6 Kn 0.2 eta 0.72 al 2 tw 0.875 sig 0.3 dx 0.025 steps 12133 n 394565 capture 0.8975

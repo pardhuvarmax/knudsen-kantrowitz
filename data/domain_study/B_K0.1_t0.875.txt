@@ -1,0 +1,1 @@
+../data/dom/B_K0.1_t0.875 mode 1 M 6 Kn 0.1 eta 0.5 al 1 tw 0.875 sig 1 dx 0.0167 steps 7265 n 517338 capture 0.5440

@@ -1,0 +1,1 @@
+../data/runs/H_m1_M8.2_K0.13_e0.57_a1.8_t0.84_s0.71 mode 1 M 8.2 Kn 0.13 eta 0.57 al 1.8 tw 0.84 sig 0.71 dx 0.0125 steps 20805 n 492945 capture 0.6156
