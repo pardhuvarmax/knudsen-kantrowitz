@@ -1,0 +1,97 @@
+\chapter{The Five Studies}\label{ch:studies}
+\first{T}{he five directions} share geometry, codes, definitions and the two-state test. They differ in which parameters move and in who will use the result. Table~\ref{tab:matrix} at the end of the chapter gives the run matrix.
+
+\section{Study 1: Slip Relief and the Valley}
+\textbf{Question.} Can molecular effects restore starting after viscous effects have removed it, and where on the scale of $\Kn$?
+
+\textbf{Design.} The pilot found the window in long ducts ($\alpha=2$) with hot walls of low accommodation ($\sigma=0.3$), and not in short ones. The study covers $\alpha=1$, 2 and 4 with $\sigma$ from 0.5 down to 0.1. A control series with specular walls ($\sigma=0$) removes friction altogether, and a series with velocity slip but no temperature jump, possible only in the continuum solver, separates the two.
+
+\textbf{Procedure.} The study proceeds in three steps, each of which can end it. (i) The window of Chapter~\ref{ch:restart} is recomputed with an independent code. If it is not reproduced, the claim is withdrawn. (ii) The window is traced in the plane of $\eta$ and $\sigma$ at fixed $\alpha=2$, by bisection between points where the blocked state survives and points where it does not. The quantity of interest is the largest $\sigma$ at which a window exists, since that decides whether a real surface can show it. (iii) The wall model is refined: momentum and energy accommodation are given separate values, because the two act on different parts of the mechanism.
+
+\textbf{Expected difficulty.} Near the edge of the window the flow takes longest to settle. The cost of a point grows as the inverse of its distance from the edge, so the edge is reported as an interval.
+
+\textbf{What would count.} A \emph{throughput valley} is a minimum of $\Dd$. A \emph{starting valley} is stronger: an interval of $\Kn$ in which a fixed geometry does not start, with starting on both sides. The pilot shows the first for diffuse walls and the second for smooth ones. The second requires that the state on the rarefied side still be recognisably started, which is tested by the presence of a supersonic core at the throat and not by capture alone.
+
+\section{Study 2: Wall Temperature}
+\textbf{Question.} At what wall temperature does the shift of the limit change sign?
+
+\textbf{Design.} $\tw$ from 0.1 to 1 in steps fine enough to bracket $\Dd=1$ at each $\Kn$, for $\Minf=4$, 6 and 8. The balance of energy at the wall is recorded to separate the two parts of the cooling effect: the change in $\delta^*$ and the loss of total temperature from the core.
+
+\textbf{Separation of mechanisms.} Three numerical experiments that no laboratory could perform isolate the parts of the effect. In the first the wall exchanges momentum but no energy. In the second it exchanges energy but no tangential momentum. In the third the wall is cold only upstream of the throat. The sum of the first two shifts is compared with the full one; a difference measures their interaction.
+
+\textbf{The neutral wall.} Theory gives $\tw^*=0.145$ as $\Kn\to0$ and the pilot gives 0.22 to 0.28 between $\Kn=0.03$ and 0.3. The study determines $\tw^*(\Kn)$ to $\pm0.01$ and tests whether it is independent of Mach number, as the theory predicts. A design with its wall at $\tw^*$ would be insensitive to rarefaction up to $\Kn\approx0.3$, which is a simple and useful rule if it holds.
+
+\textbf{Use.} Flight inlets are cold relative to $T_0$ at the start of a flight and warm later. If the sign changes within the range met in flight, the same inlet at the same Mach number and altitude would start early in the trajectory and not after soaking.
+
+\section{Study 3: Low-Density Ground Testing}
+\textbf{Question.} When does a subscale model fail to start only because of the density of the tunnel?
+
+\textbf{Design.} The map is recast in the variables of a tunnel operator: stagnation pressure and temperature, Mach number, model height and wall temperature. For each condition the predicted $\etaKK$ is compared with $\etaK$, and the model height needed to keep the shift below 5\% is tabulated. Leading-edge thickness, which no model can avoid, is added as a parameter here because at low density it is comparable with the mean free path.
+
+\textbf{Product.} The outcome is a one-page chart and a short program. The operator enters $p_0$, $T_0$, $\Minf$, $H$ and $T_w$ and reads the starting limit with its uncertainty. Figure~\ref{fig:tunnel} is a first version of the chart.
+
+\textbf{Specification of an experiment.} A test that could confirm or refute the main result needs a planar inlet with a movable throat, side walls at least five heights apart, and a wall whose temperature can be set between 0.3 and 0.9 of $T_0$. At fixed stream conditions the throat is opened slowly from the unstarted side until the shock is swallowed, first with a cold and then with a heated wall. The prediction at $\Kn=0.03$ is a difference of about 25\% in the throat ratio at starting. This is far larger than any plausible experimental error, so a modest facility would be sufficient. Mass capture is measured with a calibrated tank or a downstream nozzle, and the shock position by electron-beam or glow-discharge visualisation, since density is too low for schlieren.
+
+\textbf{Validation.} This study has the best prospect of comparison with experiment. The measurements of Jin et al.\ \cite{Jin2024} in a low-density hypersonic tunnel are the first target: their nozzle geometry will be computed, and the maximum and minimum of mass capture compared. An experiment of our own is not part of the plan, but a variable-throat model is specified so that a partner facility could run it.
+
+\section{Study 4: Micro-Scale Inlets}
+\textbf{Question.} Do inlets of equal $\Kn$ behave alike when one is large at low density and the other small at high density?
+
+\textbf{Design.} In the present model they are identical by similarity. Real differences come from what the similarity omits: wall temperature is nearly uniform in a small device because conduction is fast, so $T_w$ is found from a coupled heat balance and not prescribed; accommodation depends on surface preparation; and side walls are close, so aspect ratios of 1, 2 and 5 are computed in three dimensions at a few points. Atmospheric air at 300\,K has a mean free path near $0.07\,\mu$m, so $\Kn=0.01$ corresponds to an inlet a few micrometres high.
+
+\textbf{Conduction and gas heating.} The Biot number of a silicon wall 100\,$\mu$m thick is far below one, so the wall is isothermal and its temperature follows from a balance between heating by the gas and conduction to the support. The gas-side heat flux is an output of the particle method. A fixed-point iteration between flow and wall, with a few repetitions of each run, is enough.
+
+\textbf{Side walls.} In a channel of aspect ratio one the side walls carry half of the friction and half of the cooling. If both scale with wetted area, the shift of a square inlet should follow from the planar formula with $\Lambda$ increased by the ratio of wetted perimeters. The three-dimensional runs test that rule.
+
+\textbf{Use.} Supersonic micro-nozzles are well studied \cite{Mahdavi2026}. Micro-inlets and diffusers are less so, and a starting limit for them would be of direct use in sizing.
+
+\section{Study 5: The Rarefied End}\label{sec:study5}
+\textbf{Question.} At what Knudsen number does the distinction between started and unstarted disappear?
+
+\textbf{Design.} The two-state test is applied on a fine grid of $\Kn$ between 0.03 and 1. The \emph{hysteresis width} $\Delta C$, the difference in capture between the two steady states, is followed to zero. Beyond that point the inlet is described by its transmission as a function of $\eta$, $\alpha$ and $\sigma$, and the results are joined to free-molecular theory and to the intake literature \cite{Zheng2022,Pessina2026}.
+
+\textbf{Definition of the end.} Statistical noise makes $\Delta C$ non-zero even for a unique state. The end of hysteresis is defined as the smallest $\Kn$ at which $\Delta C$ is below three standard errors for every throat ratio between 0.3 and 1, with both runs extended until their drift is below one standard error.
+
+\textbf{Joining to intake design.} Intakes for air-breathing electric thrusters are designed for $\Kn$ far above one. As such a spacecraft descends, its intake enters the transitional regime from above. The transmission formula \eqref{eq:P2}, corrected by the few-collision terms found here, gives the altitude at which free-molecular design ceases to hold.
+
+\textbf{Continuum breakdown.} The gradient-length Knudsen number of Boyd et al.\ \cite{Boyd1995}, $\Kn_{\mathrm{GLL}}=(\lambda/q)\,|\nabla q|$, is evaluated in the particle solution, and the region where it exceeds $0.05$ is mapped. Figure~\ref{fig:gll} gives a first example. At $\Kn=0.01$ the criterion is exceeded only inside the shock; in the duct it is exceeded in 0.1\% of the area. At $\Kn=0.03$ the figure is 2\% for the hot wall and 7\% for the cold one, near the walls and at the exit. This gives a criterion for choosing the solver that is specific to internal flow with a detached shock.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{gll}
+\caption[Map of continuum breakdown]{Gradient-length Knudsen number of the unstarted inlet at $\eta=0.5$, blocked start. The red contour marks the usual breakdown value $0.05$.}\label{fig:gll}\end{figure}
+
+\begin{table}[!htbp]\centering\caption{Run matrix of the main study}\label{tab:matrix}\small
+\begin{tabularx}{\linewidth}{@{}clYcL{2.4cm}@{}}\toprule&\thd{Study}&\thd{Varied (others at baseline)}&\thd{Cases}&\thd{Method}\\\midrule
+1&Slip and valley&$\Kn$ (12) $\times\ \alpha$ (3) $\times\ \sigma$ (4)&144&DSMC, slip NS\\
+2&Wall temperature&$\Kn$ (5) $\times\ \tw$ (6) $\times\ \Minf$ (3)&90&DSMC, slip NS\\
+3&Ground testing&$\eta$ (6) $\times$ tunnel condition (10); published nozzle (8)&68&DSMC, slip NS\\
+4&Micro scale&coupled wall (10); aspect ratio (3) $\times\ \Kn$ (3)&19&DSMC, 3-D DSMC\\
+5&Rarefied end&$\Kn$ (10) $\times\ \eta$ (6) $\times$ initial state (2)&120&DSMC\\\midrule
+&Verification&grid, particles, seeds, domain size&40&all\\\bottomrule
+\end{tabularx}
+\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize Baseline: $\Minf=6$, $\alpha=1$, $\sigma=1$, $\tw=0.15$ and $0.875$. The total is 481 runs.\end{minipage}\end{table}
+
+\section{Hypotheses and Tests}\label{sec:hyp}
+\begin{hyp} $\Dd>1$ for strongly cooled walls and $\Dd<1$ for walls near recovery temperature, for all $0.03\le\Kn\le0.3$.\end{hyp}
+\begin{hyp} For diffuse hot walls $\Dd$ has a single minimum in $\Kn$, in the transitional regime.\end{hyp}
+\begin{hyp} Equations~\eqref{eq:KK} and \eqref{eq:scale}, with $\Dd$ measured at one throat ratio, predict the observed starting limit within 5\% at Mach numbers and duct lengths not used to devise them.\end{hyp}
+\begin{hyp} The hysteresis region closes below $\Kn=1$ for every wall condition.\end{hyp}
+\begin{hyp}\label{hyp:formula} The formula \eqref{eq:F1}--\eqref{eq:F4}, with the constants of Table~\ref{tab:const} unchanged, reproduces $\Dd$ for new cases with a root-mean-square error below 5\%.\end{hyp}
+\begin{hyp} The neutral wall temperature is independent of Mach number between 4 and 10 at fixed $\Kn\le0.3$.\end{hyp}
+Each hypothesis is rejected if the stated condition fails by more than three standard errors at any point of the matrix.
+
+\section{Position Relative to Prior Work}
+The studies are placed so that each adds something definite to its nearest neighbour in the literature (Table~\ref{tab:gap}).
+\begin{table}[!htbp]\centering\caption{Closest prior work and the required point of difference}\label{tab:gap}\small
+\begin{tabularx}{\linewidth}{@{}L{3.5cm}YY@{}}\toprule\thd{Prior work}&\thd{What it establishes}&\thd{What this project adds}\\\midrule
+Kantrowitz \& Donaldson \cite{Kantrowitz1945}&Inviscid starting limit, a function of $M$&Dependence on $\Kn$, $T_w$, accommodation and length\\
+Flock \& G\"ulhan \cite{Flock2019}; Tong et al.\ \cite{Tong2023}&Corrected limits in continuum flow&Slip, transitional and free-molecular regimes\\
+Saha \& Chakraborty \cite{Saha2012}&Cooler wall delays unstart, continuum flow&Starting as well as unstart, against $\Kn$\\
+Zhang et al.\ \cite{Zhang2015}; Gokul \& Malaikannan \cite{Gokul2025}; Klothakis et al.\ \cite{Klothakis2026}&Rarefied inlet fields at fixed geometry&Throat ratio varied; two initial states\\
+Jin et al.\ \cite{Jin2024}&Non-monotonic mass capture of a nozzle&Starting limit, hysteresis, wall temperature\\
+Johnson et al.\ \cite{Johnson1998}; Mahdavi \& Roohi \cite{Mahdavi2026}&Wall heat transfer sets nozzle discharge&Same mechanism applied to inlet starting\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Order of Priority}
+If time or computing resources fall short, the studies are cut in the reverse of the following order. \emph{First}, the independent repetition of six cases, without which nothing else can be trusted. \emph{Second}, the wall-temperature study, whose result bears on every flight and tunnel case with ordinary walls. \emph{Third}, the tunnel chart, which turns that result into a tool and could lead to an experiment. \emph{Fourth}, the restart window, which is the most novel result but concerns surfaces that are rare in practice. \emph{Fifth}, the rarefied end and the micro-scale cases.
+
+The order is deliberate. The restart is the result most likely to attract attention, and the neutral wall is the one most likely to be used.

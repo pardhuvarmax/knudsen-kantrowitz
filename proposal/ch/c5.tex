@@ -1,0 +1,93 @@
+\chapter{Pilot Results}\label{ch:pilot}
+\first{T}{he pilot} consists of 389 particle runs on a two-core computer. Unless stated otherwise the inlet has $\Minf=6$, $\alpha=1$ and $\sigma=1$. ``Cold'' means $T_w=0.15\,T_0$, typical of a short-duration tunnel or the first seconds of flight, and ``hot'' means $T_w=0.875\,T_0$, close to the recovery temperature.
+
+\section{Two States Survive Far from the Continuum}
+Figure~\ref{fig:fields} shows inlets with $\eta=0.5$, below the inviscid limit of 0.634. With a cold wall two different flows exist at both Knudsen numbers. Started from a uniform stream, the inlet captures all the approaching air. Started from stagnant gas it holds a detached shock and spills 19\% at $\Kn=0.03$. The Reynolds number based on $H$ is then only about 300, so the coexistence of states, familiar from inviscid theory, is remarkably robust. With a hot wall the same geometry has a single, unstarted state whatever its history.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.76\linewidth]{fields}
+\caption[Mach-number fields from both initial states]{Mach number at $\eta=0.5$, $\Minf=6$. Each panel joins two separate runs: flowing start above the axis, blocked start below. White line: $M=1$. Black: walls. Cold wall (left): two states. Hot wall (right): the two runs agree.}\label{fig:fields}\end{figure}
+
+\section{The Unstarted Flow from Continuum to Molecular}
+Figures~\ref{fig:seqhot} and \ref{fig:seqcold} follow the blocked inlet over two and a half decades of Knudsen number. At $\Kn=0.01$ the flow is the textbook picture: a thin detached shock, a subsonic duct, a sonic line across the throat. By $\Kn=0.1$ the shock is as thick as the inlet is high. At $\Kn=1$ no shock can be identified; the stream slows gradually over several inlet heights.
+
+What does not change is the sonic line at the exit. The gas in the duct is subsonic and leaves at about the speed of sound at every Knudsen number, because the duct empties into a vacuum. The unstarted inlet therefore remains a nozzle even when it no longer has a shock, and this is why a discharge factor is a useful description over the whole range.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth]{seqhot}
+\caption[Unstarted inlet with a hot wall at six Knudsen numbers]{Mach number of the unstarted inlet with a hot wall, $\eta=0.5$, blocked start. White line: $M=1$.}\label{fig:seqhot}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth]{seqcold}
+\caption[Unstarted inlet with a cold wall at six Knudsen numbers]{As Figure~\ref{fig:seqhot}, with a cold wall. The subsonic region is smaller and the shock stands closer to the lip, since more gas passes the throat.}\label{fig:seqcold}\end{figure}
+
+Figure~\ref{fig:rhot} shows how the wall acts. At $\Kn=0.1$ the cold wall is covered by gas of several times the density of the core, which moves slowly but, being dense, carries nearly its share of the mass flow. The core is cooled as well. Next to the hot wall the density is uniform across the duct and the slow layer is simply lost area.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.68\linewidth]{rhot}
+\caption[Density and temperature of the unstarted inlet]{Density (top) and temperature (bottom) of the unstarted inlet at $\Kn=0.1$, $\eta=0.5$, blocked start.}\label{fig:rhot}\end{figure}
+
+The same can be read from profiles along the axis (Figure~\ref{fig:axis}). At the start of the throat section, on the axis, the gas in the hot duct is at 0.84 to $0.89\,T_0$ at all Knudsen numbers, close to the value $0.83\,T_0$ of isentropic sonic flow. In the cold duct it is at $0.88\,T_0$ for $\Kn=0.01$, but at $0.63\,T_0$ for $0.1$ and $0.44\,T_0$ for $0.3$. The plateau of density behind the shock, 5.4 at $\Kn=0.01$, agrees with the continuum value for gas brought nearly to rest.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.88\linewidth]{axis}
+\caption[Profiles along the axis]{Density, temperature and Mach number near the axis of the unstarted inlet for a cold wall (top) and a hot wall (bottom). The entrance is at $x=0$ and the throat section begins at $x=H$.}\label{fig:axis}\end{figure}
+
+Across the throat (Figure~\ref{fig:throat}) the mass flux at $\Kn=0.01$ is close to its inviscid value over most of the height, with thin layers at the wall. As $\Kn$ rises the layers fill the section. On the cold wall the flux on the axis grows to 1.3 times the inviscid value and more than makes up for the loss at the wall. On the hot wall it falls everywhere.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.84\linewidth]{throat}
+\caption[Mass flux across the throat]{Mass flux across the throat of the unstarted inlet, $\eta=0.5$. Dashed: uniform choked flow of inviscid theory.}\label{fig:throat}\end{figure}
+
+\section{The Discharge Factor}\label{sec:resD}
+Figure~\ref{fig:disc} gives $\Dd$ from the blocked runs at $\eta=0.5$. Four features stand out.
+
+\emph{Wall temperature sets the sign.} For the cold wall $\Dd$ rises from 0.98 at $\Kn=0.01$ to 1.13 at $\Kn=0.3$. For the hot wall it falls from 0.85 to 0.59 over the same range. This agrees with the argument of Section~\ref{sec:mech}: displacement by cold, dense gas is almost nil, and cooling of the core raises the choked mass flux.
+
+\emph{The hot-wall curve has a minimum.} It lies between $\Kn=0.3$ and 1, in the transitional regime. Beyond it $\Dd$ recovers towards the free-molecular value of 0.74. This is the behaviour of a Knudsen minimum.
+
+\emph{Accommodation matters at every Knudsen number tested.} At $\Kn=0.1$ and a hot wall, $\Dd$ is 0.70 for fully diffuse reflection, 0.80 for $\sigma=0.5$ and 0.95 for $\sigma=0.1$. A smooth hot wall recovers most of the loss. At $\sigma=0.1$ the factor exceeds one above $\Kn\approx0.3$.
+
+\emph{Continuum theory gives the sign and order but not the size.} The dotted lines are the boundary-layer prediction of Section~\ref{sec:bl}. It is correct that the cold wall loses almost nothing and that a smooth hot wall loses little. For the diffuse hot wall it gives $\Dd=0.74$ at $\Kn=0.01$ against 0.85 in the particle result, so it overestimates the loss by a factor of 1.8. The layers are then too thick for the theory, and the gap must be closed by a two-dimensional solver.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth]{discharge}
+\caption[Discharge factor of the unstarted inlet]{Discharge factor of the unstarted inlet at $\eta=0.5$, $\Minf=6$, $\alpha=1$. Symbols: DSMC. Bars at right: collisionless flow. Dotted: boundary-layer theory for $\sigma=1$ and $0.1$. Values above one make starting easier than the inviscid limit. Statistical errors are smaller than the symbols.}\label{fig:disc}\end{figure}
+
+\section{The Neutral Wall}\label{sec:neutral}
+Runs at five wall temperatures show how the sign changes (Figure~\ref{fig:wallt}). At fixed $\Kn$ the factor falls almost linearly with $\tw$. The curves for $\Kn=0.03$, 0.1 and 0.3 cross $\Dd=1$ at $\tw=0.22$, 0.28 and 0.26. A wall at about a quarter of the total temperature is thus nearly neutral over a decade of Knudsen number: the inlet starts where Kantrowitz said it would, although nothing else about the flow is inviscid. Theory for vanishing $\Kn$ gave $0.145$, so the neutral temperature rises with rarefaction before levelling off.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.92\linewidth]{wallt}
+\caption[Discharge factor against wall temperature]{Discharge factor at $\eta=0.5$, $\Minf=6$, $\alpha=1$, $\sigma=1$ against (a) wall temperature and (b) Knudsen number. Symbols: DSMC. Lines: the formula of Chapter~\ref{ch:formula}.}\label{fig:wallt}\end{figure}
+
+\section{The Boundary, Predicted and Observed}
+Figure~\ref{fig:map} is the first version of the map that this project is meant to complete. Each symbol combines two runs. The solid line is the prediction of equations~\eqref{eq:KK} and \eqref{eq:scale} from $\Dd$ measured at the single throat ratio $\eta_r=0.5$. The dashed line is the observed limit. It is found by extrapolating to $C=1$ the steady capture of the two widest inlets that are clearly unstarted ($C<0.97$). The next wider inlet computed did capture the full stream, to within 2\%, in every case except the hot wall at $\Kn=0.3$, where none was computed.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.92\linewidth]{map}
+\caption[First map of the Knudsen--Kantrowitz boundary]{First map of the Knudsen--Kantrowitz boundary at Mach 6. ``Starts when blocked'': capture above $0.985$ from the blocked state. ``Two states'': the flowing start captures more than the blocked one. The dotted line is the inviscid limit.}\label{fig:map}\end{figure}
+
+\begin{table}[!htbp]\centering\caption{Starting limit $\etaKK$ at Mach 6; the inviscid value is $0.634$}\label{tab:bound}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule&\multicolumn{3}{c}{\thd{Cold wall}}&\multicolumn{3}{c}{\thd{Hot wall}}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$\Kn$&predicted&observed&difference&predicted&observed&difference\\\midrule
+0.01&0.644&0.648&$-0.6\%$&0.744&0.724&$+2.7\%$\\
+0.03&0.622&0.619&$+0.5\%$&0.775&0.773&$+0.2\%$\\
+0.1&0.585&0.580&$+0.8\%$&0.856&0.844&$+1.3\%$\\
+0.3&0.566&0.577&$-1.9\%$&0.971&0.957&$+1.5\%$\\
+\bottomrule\end{tabular}\end{table}
+
+Table~\ref{tab:bound} compares the two. The largest difference is 2.7\%. Without the rescaling \eqref{eq:scale} it would be 13\%. The rescaling was introduced after the first runs had been seen, so this agreement is encouraging but is not an independent test; Hypothesis~3 makes it one. The boundary therefore moves in opposite directions for the two walls. At $\Kn=0.1$ an inlet with $\eta=0.65$ starts if its walls are cold and does not if they are hot.
+
+At $\Kn=0.3$ the hot-wall limit reaches about 0.96. Almost no contraction is then possible if the full stream is to be passed from the blocked state. On the cold side the approach to full capture is gradual at this Knudsen number (0.89, 0.98 and 0.99 at $\eta=0.5$, 0.6 and 0.7), so the limit is no longer sharp.
+
+\section{Capture at Fixed Geometry}\label{sec:valley}
+A given inlet does not move along the boundary; it keeps its throat ratio while $\Kn$ changes. Figure~\ref{fig:valley} follows inlets of fixed geometry with diffuse walls. With a hot wall and $\eta=0.3$ the capture falls to 0.23 near $\Kn=0.3$ and climbs to 0.36 in collisionless flow. With $\eta=0.5$ it falls to 0.46 and climbs to 0.58. There is a valley in \emph{throughput}.
+
+There is no valley in \emph{starting} for diffuse walls. The wide hot inlet, $\eta=0.9$, is started at $\Kn=0.03$ and $0.1$. It loses the full stream by $\Kn=0.3$, and its capture then stays between 0.87 and 0.94 up to the free-molecular limit. By $\Kn=0.3$ no inlet with a diffuse hot wall has two states to choose between. The recovery is a change from viscous choking to molecular transmission. Smoother walls behave differently, and Chapter~\ref{ch:restart} is devoted to them.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.95\linewidth]{valley}
+\caption[Capture at fixed geometry]{Capture of inlets of fixed geometry at Mach 6, $\sigma=1$. Solid: flowing start. Dotted: blocked start, shown where the capture is below one. Bars at right: collisionless flow. Where a solid line meets its dotted partner the state is unique.}\label{fig:valley}\end{figure}
+
+\section{Hysteresis, Length and Mach Number}
+\textbf{Hysteresis.} At $\eta=0.5$ the difference in capture between the two states closes between $\Kn=0.01$ and $0.03$ for the hot wall, and between $0.1$ and $0.3$ for the cold one (Figure~\ref{fig:direct}a). The two-state region shrinks towards the boundary as $\Kn$ grows: at $\Kn=0.1$ and a hot wall only the inlet with $\eta=0.8$ still has two states. At $\Kn=0.3$ none was found for either diffuse wall. Above this the words started and unstarted no longer describe distinct flows. This is an upper end to the Kantrowitz problem for diffuse walls, and it is well below $\Kn=1$.
+
+\textbf{Length.} Longer ducts increase the shift for both walls: at $\Kn=0.1$, $\Dd$ on the hot wall falls from 0.74 at $\alpha=0.5$ to 0.59 at $\alpha=2$, and on the cold wall it rises from 1.04 to 1.16 (Figure~\ref{fig:direct}b).
+
+\textbf{Mach number.} Between Mach 4 and 8, at fixed $\Kn$ and $\tw$, $\Dd$ varies by no more than 3\% (Figure~\ref{fig:direct}c). If this holds more widely, nearly all of the Mach-number dependence of the boundary is already in $\etaK$, and the map needs one dimension fewer.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{direct}
+\caption[Effect of history, length and Mach number]{(a) Difference in capture between the two initial states. (b) Discharge factor for three duct lengths. (c) Discharge factor for three Mach numbers. $\sigma=1$ throughout.}\label{fig:direct}\end{figure}
+
+\section{What the Pilot Does Not Show}
+Near the boundary the flow changes slowly. Several inlets that seemed started after two or three flow times had unstarted after six, so the points near the boundary, and the $\sigma=1$ series of Figure~\ref{fig:disc} up to $\Kn=0.1$, were repeated with runs two to three times longer. The length, Mach-number and partial-accommodation series at $\Kn\le0.1$ were not, and some of their values may shift by 2--3\%. The exhaust is a vacuum. The wall model and the two-dimensional geometry have not been varied, and there is no comparison with experiment. The figures are evidence that the questions are the right ones, not final values.

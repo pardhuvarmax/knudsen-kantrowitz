@@ -1,0 +1,120 @@
+\chapter{Theory}\label{ch:theory}
+\section{Inlet Model and Parameters}
+\first{T}{he inlet} is a planar duct with entrance height $H$, straight walls that converge over a length $\alpha H$, and a short constant section of height $H_t$ (Figure~\ref{fig:idea}). Its throat ratio is $\eta=H_t/H$. The free stream has Mach number $\Minf$, and the walls are held at $T_w=\tw T_0$, where $T_0$ is the total temperature. A fraction $\sigma$ of the molecules that strike the wall is re-emitted diffusely at $T_w$; the rest is reflected specularly.
+
+With the mean free path defined from viscosity,
+\begin{equation}\lambda=\frac{\mu}{\rho}\sqrt{\frac{\pi}{2RT}},\qquad \Kn=\frac{\lambda_\infty}{H},\label{eq:lam}\end{equation}
+Mach, Reynolds and Knudsen numbers are not independent:
+\begin{equation}\Rey_H=\frac{\rho_\infty u_\infty H}{\mu_\infty}=\sqrt{\frac{\gamma\pi}{2}}\;\frac{\Minf}{\Kn}.\label{eq:karman}\end{equation}
+At Mach 6 this is $\Rey_H=8.9/\Kn$. The problem therefore has six parameters: $\Minf$, $\Kn$, $\eta$, $\alpha$, $\tw$ and $\sigma$. Figure~\ref{fig:alt} places flight and test conditions on the scale of $\Kn$. A one-metre inlet stays below $\Kn=10^{-3}$ up to 70\,km. A centimetre-scale model passes $10^{-2}$ near 52\,km.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.72\linewidth]{altitude}
+\caption[Knudsen number against altitude]{Knudsen number against altitude for four inlet heights, from equation~\eqref{eq:lam} and the U.S.\ Standard Atmosphere \cite{USSA76} with Sutherland viscosity. Shading marks the conventional slip ($10^{-2}$--$10^{-1}$) and transitional ($10^{-1}$--$10$) regimes.}\label{fig:alt}\end{figure}
+
+\section{Similarity}\label{sec:sim}
+The list of six parameters is complete for this model, which can be seen by counting. The flow depends on $\rho_\infty$, $u_\infty$, $RT_\infty$, $\mu_\infty$, $H$, $H_t$, the duct length, $RT_w$ and $\sigma$, together with the exponents $\gamma$ and $\omega$ that define the gas. Mass, length and time are the only independent dimensions once temperature appears as $RT$. Seven dimensional quantities other than the two heights and the length reduce, with three dimensions removed, to $\Minf$, $\Kn$ and $\tw$; geometry adds $\eta$ and $\alpha$; and $\sigma$ is already a pure number.
+
+Two inlets with the same six numbers have the same capture, whatever their size. A 1\,m inlet at 100\,km and a 1\,mm inlet near 55\,km both have $\Kn\approx0.12$, and differ only in what is held fixed by the application: wall temperature, surface state and the presence of side walls. The similarity fails if a seventh length enters. The most likely one is the leading-edge radius, which cannot be made smaller than a few micrometres in practice and which matters once it is comparable with the mean free path. Vibration and chemistry introduce relaxation lengths with the same effect. Both are excluded here and both are listed among the extensions.
+
+\section{The Limit at Zero Knudsen Number}
+Let a normal shock stand at the entrance and let the gas behind it accelerate isentropically to a sonic throat. Mass conservation gives the smallest throat ratio that passes the whole captured stream,
+\begin{equation}\etaK(\Minf)=\Minf\left[\frac{\gamma+1}{2+(\gamma-1)\Minf^2}\right]^{\frac{\gamma+1}{2(\gamma-1)}}\left[\frac{2+(\gamma-1)\Minf^2}{(\gamma+1)\Minf^2}\right]^{\frac{\gamma}{\gamma-1}}\left[\frac{2\gamma\Minf^2-(\gamma-1)}{\gamma+1}\right]^{\frac{1}{\gamma-1}},\label{eq:kant}\end{equation}
+which is always below one: $0.672$ at Mach 4, $0.634$ at Mach 6 and $0.620$ at Mach 8. An inlet with $\eta>\etaK$ starts. With $\eta<\etaK$ and an unstarted initial state, the throat chokes and the shock stays outside. A started inlet survives below $\etaK$ until the isentropic limit, which at Mach 6 is $0.019$, so in inviscid flow the two states coexist over a wide range (Figure~\ref{fig:kant}).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.72\linewidth]{kant}
+\caption[The two inviscid limits]{The two inviscid limits for $\gamma=1.4$. Above the Kantrowitz limit an inlet starts from any initial state. Between the limits it may be started or not. The dotted line is the asymptote $0.600$.}\label{fig:kant}\end{figure}
+
+\section{The Gas Behind the Shock}
+The unstarted inlet is fed not by the free stream but by gas that has crossed a strong shock. Table~\ref{tab:post} lists its properties. Two of them shape everything that follows.
+
+First, the stagnation density behind the shock is 4 to 6 times the free-stream density at all Mach numbers of interest. The gas in an unstarted duct is much denser than the gas around it. The ratio
+\begin{equation}k_t(\Minf)=\frac{\lambda_t/H_t}{\Kn/\eta}\end{equation}
+between the Knudsen number at the throat and $\Kn/\eta$ is therefore less than one, and it changes only from 0.42 to 0.51 between Mach 3 and Mach 10. This near-constancy is the reason why $\Kn/\eta$ can be used in place of the throat value, and why Mach number turns out to have little influence once $\etaK(\Minf)$ is factored out.
+
+Second, the temperature of that gas is close to $T_0$, whereas the temperature of the free stream is far below it. The wall temperature must be compared with $T_0$, which is why $\tw=T_w/T_0$ and not $T_w/T_\infty$ is the natural parameter. At Mach 6 a wall at $\tw=0.15$ is already warmer than the free stream.
+
+\begin{table}[!htbp]\centering\caption{Gas feeding the throat of an unstarted inlet, $\gamma=1.4$, $\omega=0.74$}\label{tab:post}\small
+\begin{tabular}{@{}cccccccc@{}}\toprule$\Minf$&$\etaK$&isentropic limit&$p_{02}/p_{01}$&$T_0/T_\infty$&$\rho_{02}/\rho_\infty$&$k_t$&$\Rey_H\Kn$\\\midrule
+3&0.719&0.236&0.328&2.8&4.31&0.449&4.45\\4&0.672&0.093&0.139&4.2&5.02&0.425&5.93\\5&0.648&0.040&0.0617&6.0&5.44&0.427&7.42\\6&0.634&0.019&0.0297&8.2&5.71&0.438&8.90\\8&0.620&0.0053&0.0085&13.8&6.01&0.472&11.9\\10&0.613&0.0019&0.0030&21.0&6.15&0.510&14.8\\\bottomrule\end{tabular}\end{table}
+
+\section{Definition of the Boundary}
+At finite Knudsen number a definition based on ``effective area minus displacement thickness'' fails once the layers from the two walls meet. The following one does not. Let $C$ be the \emph{capture}, the mass flow through the throat divided by $\rho_\infty u_\infty H$.
+
+\begin{defn}[Discharge factor]\label{def:D} The discharge factor of an unstarted inlet is its capture relative to the inviscid choked value,
+\begin{equation}\Dd(\Minf,\Kn,\eta,\alpha,\tw,\sigma)=\frac{C_{\mathrm{unst}}}{\eta/\etaK(\Minf)}.\label{eq:D}\end{equation}\end{defn}
+\begin{defn}[Knudsen--Kantrowitz boundary]\label{def:KK} The boundary $\etaKK$ is the smallest throat ratio at which an inlet prepared in the unstarted state becomes started at fixed free stream. The small circle distinguishes it from the classical limit $\etaK$.\end{defn}
+\begin{prop}\label{prop:start} If the choked throat controls the flow of the unstarted inlet, the boundary satisfies
+\begin{equation}\boxed{\ \etaKK\,\Dd(\Minf,\Kn,\etaKK,\alpha,\tw,\sigma)=\etaK(\Minf)\ }\label{eq:KK}\end{equation}\end{prop}
+\noindent\emph{Argument.} An unstarted steady state requires $C<1$, since the excess is spilled. By \eqref{eq:D} the largest flow the throat can pass is $\Dd\,\eta/\etaK$. When that reaches one, no spillage is left to sustain a detached shock.\hfill$\square$
+
+Equation~\eqref{eq:KK} reduces to $\etaKK=\etaK$ as $\Kn\to0$, where $\Dd\to1$. It separates a known function of Mach number from a single factor that carries all viscous, thermal and rarefied effects. $\Dd>1$ makes starting easier than the inviscid theory predicts; $\Dd<1$ makes it harder. If $\Dd$ falls so far that $\etaKK>1$, no contracting inlet starts from the unstarted state.
+
+The equation is implicit because $\Dd$ depends on $\eta$. What the throat feels is its own Knudsen number, which is proportional to $\Kn/\eta$ (Section~\ref{sec:mech}). A single series measured at one reference throat ratio $\eta_r$ can therefore be reused at others through
+\begin{equation}\Dd(\Kn,\eta)\approx\Dd_r\!\left(\eta_r\,\Kn/\eta\right),\label{eq:scale}\end{equation}
+an assumption that Chapter~\ref{ch:pilot} tests.
+
+\section{Mechanisms}\label{sec:mech}
+\textbf{Displacement.} Laminar layers reduce the flow through the throat by $2\delta^*/H_t$. The gas that feeds an unstarted throat has passed a strong shock and is dense, so its mean free path is short. At Mach 6 the Knudsen number at the throat is only $0.44\,\Kn/\eta$. The favourable pressure gradient of the converging duct thins the layers further. Both effects make the loss much smaller than an estimate based on a flat plate in the free stream, which at Mach 6 predicts complete blockage for $\Kn$ of order $10^{-3}$.
+
+\textbf{Cooling.} Displacement thickness is an integral of the mass-flux defect,
+\begin{equation}\delta^*=\int_0^\infty\left(1-\frac{\rho u}{\rho_eu_e}\right)\dd y .\end{equation}
+Near a cold wall the gas is dense and slow. In the low-speed, high-enthalpy flow behind the shock the excess density can offset the velocity defect, so $\delta^*$ is close to zero or slightly negative. When cooling reaches the core it also raises the choked mass flux, which varies as $T_0^{-1/2}$. A cold wall therefore works in favour of starting, and a wall near the recovery temperature works against it.
+
+The size of the second part can be bounded. If the gas that reaches the throat has given up a fraction $\varepsilon$ of the heat that would bring it to the wall temperature, its total temperature is $T_0\,[1-\varepsilon(1-\tw)]$, and since the choked flux at fixed pressure varies as the inverse square root,
+\begin{equation}\frac{\Dd_{\mathrm{cool}}}{\Dd_{\mathrm{ad}}}=\left[1-\varepsilon(1-\tw)\right]^{-1/2}.\label{eq:cool}\end{equation}
+With $\tw=0.15$ full accommodation would give a factor of 2.6. The factor of 1.13 observed at $\Kn=0.3$ corresponds to $\varepsilon\approx0.25$ if friction is ignored. Cooling is thus a strong lever that is only partly used, because friction acts at the same time.
+
+\textbf{The neutral wall.} The two parts of the wall effect, friction and cooling, have opposite signs, so there is a wall temperature at which they cancel. Call it $\tw^*$: there $\Dd=1$ and the classical limit is exact although the flow is viscous. The duct-layer theory of Section~\ref{sec:bl} gives
+\begin{equation}\tw^*\to0.145\qquad(\Kn\to0),\label{eq:neutral}\end{equation}
+the same at Mach 4, 6 and 8 to three figures, and independent of $\Kn$ between $10^{-4}$ and $10^{-2}$. The value is a property of the similarity solution for a cooled layer in the favourable pressure gradient of a converging duct. It is the temperature ratio at which the excess of density near the wall exactly compensates the defect of velocity. The particle results of Chapter~\ref{ch:pilot} give a somewhat larger value that rises with $\Kn$, as expected when cooling reaches the core.
+
+\textbf{Slip.} Maxwell's condition gives a slip length $\ell_s=\frac{2-\sigma}{\sigma}\lambda_w$, and its relative effect is set by $\ell_s/\delta$. Since $\delta/H\propto\Kn^{1/2}$ and $\ell_s/H\propto\Kn$, the fraction of the blockage that slip removes grows as
+\begin{equation}\frac{\Delta\delta^*_{\mathrm{slip}}}{\delta^*}\propto\frac{2-\sigma}{\sigma}\,\Kn^{1/2},\label{eq:slipscale}\end{equation}
+not as $\Kn$. Slip acts early only on smooth surfaces, for which the prefactor is large: it is 1 at $\sigma=1$, 3 at $\sigma=0.5$ and 19 at $\sigma=0.1$.
+
+\textbf{Molecular transmission.} When collisions become rare the walls no longer transmit friction to a core. The flow through the duct is then a transmission probability, which depends on geometry and $\sigma$ but, for a hypersonic stream, only weakly on wall temperature. The passage from viscous to molecular control is where a Knudsen minimum is expected.
+
+\textbf{Shock thickness.} It is tempting to argue that a thick shock loses less total pressure and so relaxes the limit. It does not.
+\begin{prop}\label{prop:shock} The total-pressure ratio across a steady, plane normal shock between two uniform states is independent of its thickness.\end{prop}
+\noindent\emph{Argument.} Mass, momentum and energy balances between two planes in uniform flow contain no reference to what lies between them, so the end states are fixed by the Rankine--Hugoniot relations whatever the viscosity or mean free path.\hfill$\square$
+
+\noindent Shock thickness matters only when it is comparable with the stand-off distance or the duct height, so that the shock is no longer plane or its end states no longer uniform. At $\Kn=0.1$ this is certainly the case, and it is one reason for using particle simulation.
+
+\section{The Collisionless End}\label{sec:fm}
+When collisions vanish the capture is the probability $P$ that a molecule entering the duct leaves through the throat. For a hypersonic stream the molecules enter almost parallel to the axis. A fraction $\eta$ passes straight through. The remaining $1-\eta$ strikes the converging wall. Of these a fraction $1-\sigma$ is reflected specularly, and in a duct of moderate slope it still moves downstream and leaves. The fraction $\sigma$ is re-emitted diffusely, forgets its direction, and leaves through the throat with some probability $q<1$. Counting one wall encounter,
+\begin{equation}P\simeq\eta+(1-\eta)\left[(1-\sigma)+\sigma q\right]=1-\sigma(1-q)(1-\eta).\label{eq:P1}\end{equation}
+\begin{prop}\label{prop:fm} In collisionless flow a contracting inlet with any diffuse reflection captures less than the full stream: $C<1$ for $\sigma>0$ and $\eta<1$.\end{prop}
+\noindent\emph{Argument.} A diffusely re-emitted molecule has a finite probability of leaving through the entrance, so $q<1$, and a finite fraction of the stream strikes the wall.\hfill$\square$
+
+Two remarks follow. In this limit nothing is choked and there is one state only, so ``starting'' has lost its meaning; what remains is a transmission. And since $C<1$ for every contraction, any recovery of full capture on hot walls must occur at \emph{finite} Knudsen number and must be lost again as $\Kn\to\infty$. A restart, if it exists, is a window and not a half-line. Chapter~\ref{ch:restart} looks for that window.
+
+Ray tracing of single molecules (Figure~\ref{fig:fm}) shows that the dependence on geometry is captured by a power law,
+\begin{equation}P\simeq\eta^{\,E\sigma},\qquad E\simeq0.85,\label{eq:P2}\end{equation}
+which reduces to $1$ for specular walls and for $\eta=1$, and agrees with \eqref{eq:P1} to first order in $\sigma(1-\eta)$ with $1-q=E$. For $\alpha=1$ and $\eta\ge0.5$ the error is below 0.04. It is worse for steep walls: at $\eta<0.4$ the converging wall turns even specular molecules back. Very long ducts ($\alpha=4$) also transmit less, because molecules strike the walls repeatedly.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.94\linewidth]{fm}
+\caption[Collisionless transmission]{Collisionless transmission of the inlet at Mach 6 on a hot wall. Symbols and coloured lines in (b): ray tracing. Lines in (a) and dashed line in (b): the power law \eqref{eq:P2}.}\label{fig:fm}\end{figure}
+
+\section{Three Regimes}\label{sec:regimes}
+The mechanisms can now be placed on the scale of $\Kn$.
+
+\emph{Layer regime}, $\Kn\lesssim10^{-2}$. A core exists. The shift is $\Dd-1\propto(\Lambda\Kn)^{1/2}/\eta$, where $\Lambda=\alpha+L_t/H$ is the total length of the duct in units of $H$, because the displacement thickness is proportional to the square root of length times mean free path. The coefficient changes sign at $\tw^*$.
+
+\emph{Merged regime}, $10^{-2}\lesssim\Kn\lesssim1$. The layers fill the throat, the shock is no longer thin, and the heat exchanged with the wall reaches the axis. Neither first-order slip theory nor free-molecular theory applies. The largest shifts occur here.
+
+\emph{Transmission regime}, $\Kn\gtrsim1$. The flow is set by \eqref{eq:P2}, with corrections from the few collisions that remain.
+
+The passage from the first to the third regime has a minimum of throughput for hot walls and a maximum for cold ones. For hot walls friction reduces $\Dd$ below its transmission value and it must come back up; for cold walls cooling raises it above and it must come back down. The minimum is the analogue of the one that Knudsen found for tubes, and the maximum has no counterpart in isothermal tube flow.
+
+\section{Continuum-Side Prediction of the Discharge Factor}\label{sec:bl}
+For small $\Kn$ the discharge factor can be computed. The core is taken as quasi-one-dimensional and isentropic from the post-shock state to a sonic throat, and the wall layers obey the compressible boundary-layer equations with its pressure gradient. In Levy--Lees variables, with $f'=u/u_e$, $S=h_0/h_{0,e}$, $\theta=T/T_e$ and $C=\rho\mu/\rho_e\mu_e$,
+\begin{align}(Cf'')'+ff''+\beta(\theta-f'^2)&=2\xi\left(f'\partial_\xi f'-f''\partial_\xi f\right),\\
+\left(\tfrac{C}{\mathrm{Pr}}S'\right)'+fS'+\left[\tfrac{u_e^2}{h_{0,e}}C\left(1-\tfrac1{\mathrm{Pr}}\right)f'f''\right]'&=2\xi\left(f'\partial_\xi S-S'\partial_\xi f\right),\end{align}
+where $\beta=(2\xi/u_e)\,\dd u_e/\dd\xi$. Slip and temperature jump enter at the wall through one parameter,
+\begin{equation}f'(0)=\tfrac{2-\sigma}{\sigma}K f''(0),\qquad \theta(0)=\theta_w+\tfrac{2-\sigma}{\sigma}\tfrac{2\gamma}{\gamma+1}\tfrac{K}{\mathrm{Pr}}\theta'(0),\qquad K=\frac{\lambda_w\rho_wu_e}{\sqrt{2\xi}} .\end{equation}
+The equations are marched from the lip to the throat with all non-similar terms retained, and $\Dd=1-2\delta^*_t/H_t$. This first-order theory is not expected to hold once the layers meet. Its purpose is to fix the sign, the trend and the leading coefficient that the particle results must approach as $\Kn\to0$.
+
+\section{The First Candidate Formula}\label{sec:closed}
+The project began from a candidate in which the inviscid limit is multiplied by a shock-thickness factor and a viscous term is damped by slip,
+\begin{equation}\etaKK\stackrel{?}{=}\etaK(1-\chi_s\Kn)+\frac{B\,\Kn^{1/2}}{1+S\,\Kn}.\label{eq:cand}\end{equation}
+It is instructive to see what survives. Proposition~\ref{prop:shock} removes the first correction. Equation~\eqref{eq:slipscale} changes the power of $\Kn$ in the denominator from 1 to $\frac12$. The sign of $B$ depends on wall temperature, through \eqref{eq:neutral}. The formula has no molecular limit, so it cannot describe the transmission regime. But its two central ideas, that the viscous term grows as $\Kn^{1/2}$ and that slip divides it, are correct, and both reappear in the formula of Chapter~\ref{ch:formula}.

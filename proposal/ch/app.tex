@@ -1,0 +1,82 @@
+\chapter{Derivations and Pilot Data}\label{app:a}
+\section{Kantrowitz Limit}
+Let the entrance have area $A$ and the sonic throat area $A_t$. Behind a normal shock at Mach $M$ the total temperature is unchanged and the total pressure falls by the factor $p_{02}/p_{01}$. Choked mass flow is proportional to $p_0A^*/\sqrt{T_0}$, so that
+\begin{equation}\etaK=\frac{A_t}{A}=\left(\frac{A^*}{A}\right)_{\!M}\frac{p_{01}}{p_{02}} .\end{equation}
+Their product is \eqref{eq:kant}. For $\gamma=1.4$ the limit tends to $0.600$ as $M\to\infty$. Because $p_{01}/p_{02}>1$, the limit lies above the isentropic value. The numerical values quoted in the text were checked against an independent evaluation that finds the subsonic Mach number behind the shock first.
+
+\section{Conditions at the Throat of the Unstarted Inlet}\label{app:throat}
+The stagnation density behind the shock is $\rho_{02}=p_{02}/RT_0$, and at the sonic throat $\rho_t=\rho_{02}(1.2)^{-5/2}$ and $T_t=T_0/1.2$. With $\lambda\propto T^{\omega-1/2}/\rho$,
+\begin{equation}\frac{\lambda_t}{H_t}=\frac{\Kn}{\eta}\,\frac{\rho_\infty}{\rho_t}\left(\frac{T_t}{T_\infty}\right)^{\omega-1/2}.\end{equation}
+At Mach 6, $\rho_t/\rho_\infty=3.62$ and $T_t/T_\infty=6.83$, which gives $0.44\,\Kn/\eta$. The unstarted inlet is therefore less rarefied inside than its free-stream Knudsen number suggests.
+
+\section{Scaling of Slip Relief}
+For a laminar layer of length $L$, $\delta\sim L\,\Rey_L^{-1/2}$, and by \eqref{eq:karman} $\delta/H\sim(\alpha\Kn/\Minf)^{1/2}$. The slip length is $\ell_s=\frac{2-\sigma}{\sigma}\lambda_w$. Slip displaces the velocity profile by a distance of order $\ell_s$, so $\Delta\delta^*/\delta^*\sim\ell_s/\delta\sim\frac{2-\sigma}{\sigma}\Kn^{1/2}$. A numerical solution of the Mach 6 flat-plate layer (Figure~\ref{fig:slip}) gives an exponent of $0.54$ for the hot wall at $\sigma=1$. On the cold, diffuse wall the temperature jump offsets the velocity slip, and relief is almost nil until $\lambda_\infty/L$ approaches $10^{-2}$.
+\begin{figure}[!htbp]\centering\includegraphics[width=.58\linewidth]{slip}
+\caption[Slip relief of a flat-plate layer]{Reduction of the displacement thickness by first-order slip and temperature jump for a Mach 6 flat plate of length $L$. Beyond $\lambda_\infty/L\approx10^{-2}$ the theory is extrapolated.}\label{fig:slip}\end{figure}
+
+\section{Displacement of Two Laminar Layers}
+A laminar layer that has developed over a length $L$ under a stream of density $\rho_e$ and speed $u_e$ has thickness $\delta\propto(\mu_eL/\rho_eu_e)^{1/2}$. By \eqref{eq:lam}, $\mu_e=\rho_e\lambda_e\sqrt{2RT_e/\pi}$, so that
+\begin{equation}\delta\propto\left(\lambda_eL\,\frac{\sqrt{RT_e}}{u_e}\right)^{1/2}.\end{equation}
+Near the sonic throat the last factor is of order one. With $L=\Lambda H$ and $\lambda_e/H$ proportional to $\Kn$ (Section~\ref{app:throat}) this gives $\delta^*/H_t\propto\sqrt{\Lambda\Kn}/\eta$, the group used in \eqref{eq:F3}. The constant of proportionality depends on $\tw$ through the similarity profile and on $\Minf$ through the weak factor $k_t$.
+
+\section{Effect of Cooling on Choked Flow}
+For a gas of stagnation pressure $p_0$ and temperature $T_0'$ the choked mass flux is $\Gamma p_0/\sqrt{RT_0'}$, with $\Gamma$ a function of $\gamma$. In a duct with subsonic flow the pressure is nearly uniform across a section and falls little before the throat, so cooling changes the flux mainly through $T_0'$. An energy balance over the duct gives $T_0'=T_0-\varepsilon(T_0-T_w)$ by definition of the heat-exchange fraction $\varepsilon$, and equation~\eqref{eq:cool} follows.
+
+In the molecular regime the same argument fails: molecules that leave the wall at $T_w$ do not share a pressure with the others. Cold walls then lose their advantage, which is the maximum of $\Dd$ seen in Figure~\ref{fig:disc}.
+
+\section{Transmission with Repeated Wall Encounters}
+Let $p_n$ be the probability that a molecule striking the wall for the $n$th time leaves through the throat without another diffuse reflection that returns it upstream. If every diffuse reflection is an independent trial with success probability $q$ and every specular one a success, the loss after one encounter is $\sigma(1-q)$ of the molecules that hit the wall. Summing over the first encounter gives \eqref{eq:P1}. Molecules lost at the first encounter may still return, so \eqref{eq:P1} underestimates $P$; molecules counted as successes may strike the wall again, so it overestimates. For $\alpha$ between 0.5 and 2 the two errors nearly cancel, which explains why a single exponent $E$ serves over that range, and why it fails at $\alpha=4$ where repeated encounters dominate.
+
+\section{Pilot Data}
+\begin{table}[H]\centering\caption{Discharge factor $\Dd$ at $\eta=0.5$, $\Minf=6$, $\alpha=1$ (blocked start)}\label{tab:data}\small
+\begin{tabular}{@{}lccccccc@{}}\toprule&\multicolumn{6}{c}{$\Kn$}&\thd{Collision-}\\\cmidrule(lr){2-7}
+\thd{Wall}&0.01&0.03&0.1&0.3&1&3&\thd{less}\\\midrule
+cold, $\sigma=1$&0.984&1.028&1.092&1.125&0.979&0.823&0.733\\
+cold, $\sigma=0.5$&---&1.046&1.087&1.113&1.089&1.026&0.979\\
+hot, $\sigma=0.1$&0.939&0.958&0.946&0.972&1.182&1.184&1.202\\
+hot, $\sigma=0.5$&0.879&0.863&0.798&0.741&0.837&0.930&0.984\\
+hot, $\sigma=1$&0.853&0.796&0.697&0.586&0.603&0.679&0.743\\
+$\tw=0.3$, $\sigma=1$&0.955&0.971&0.989&0.948&0.822&0.751&---\\
+$\tw=0.5$, $\sigma=1$&0.919&0.902&0.864&0.774&0.704&0.713&---\\
+$\tw=0.7$, $\sigma=1$&0.883&0.841&0.768&0.659&0.637&0.690&---\\
+\bottomrule\end{tabular}\end{table}
+Standard errors from sampling are below $0.008$. For the cold wall the collisionless flow had not quite settled; ray tracing gives $0.743$ for both walls at $\sigma=1$. All solvers, scripts and raw histories accompany the LaTeX source.
+
+\section{Notes on Sources}
+References \cite{Zhang2015,Gokul2025,Jin2024} were consulted in abstract only. The review \cite{Sharipov1998} was consulted through its title page and summary, and the books and older papers are cited for well-established results. The works \cite{Klothakis2026,Trott2011} were consulted in summary and the survey \cite{AgrawalPrabhu2008} by its bibliographic record. Full texts should be obtained in the first month, beginning with Jin et al. The entry marked ``Preprint'' is an arXiv manuscript whose peer-reviewed version was not confirmed.
+
+\chapter{Record of All Runs}\label{app:runs}
+Every run used in this document is listed below. F denotes the flowing and B the blocked initial state. $C$ is the capture averaged over the last quarter of the run and the drift is its difference from the preceding quarter. $\Kn=0$ denotes collisionless flow. Values of $C$ above one with a large drift belong to inlets that are starting and still discharging stored gas. Repeated entries are repetitions with another seed, duration or cell size. Runs replaced after the study of domain size are not listed; they are kept in the archive.\par\bigskip
+\input{ch/runs}
+
+\chapter{The Formula as a Program}\label{app:code}
+The listing evaluates the discharge factor and the boundary. It needs only the Python standard library.
+\begin{small}\begin{verbatim}
+from math import sqrt, exp
+
+A, B, C, Knc, E = 0.23, 0.85, 0.70, 0.80, 0.85
+
+def eta_K(M):                      # Kantrowitz limit, gamma = 1.4
+    M2 = sqrt((1 + .2*M*M) / (1.4*M*M - .2))
+    return M2 * (1.2 / (1 + .2*M2*M2))**3
+
+def discharge(M, Kn, eta, Lam, tau, sigma):
+    x = sqrt(Lam*Kn) / eta
+    slip = 1 + C * (2 - sigma)/sigma * sqrt(Kn/eta)
+    Dv = exp(x * (A*(1 - tau) - B*tau/slip))
+    Dm = eta_K(M) * eta**(E*sigma - 1)
+    z = (Kn/Knc)**2
+    return (Dv + z*Dm) / (1 + z)
+
+def eta_KK(M, Kn, Lam, tau, sigma):
+    eta = eta_K(M)
+    for _ in range(200):
+        new = eta_K(M) / discharge(M, Kn, eta, Lam, tau, sigma)
+        if new > 1: return None    # no contracting inlet starts
+        if abs(new - eta) < 1e-6: return new
+        eta = 0.5*(eta + new)
+    return eta
+
+print(eta_KK(6, 0.05, 1.3, 0.6, 1.0))     # 0.716
+\end{verbatim}\end{small}
+Inputs are the free-stream Mach number, the Knudsen number $\lambda_\infty/H$ with $\lambda$ from \eqref{eq:lam}, the duct length over height, the wall temperature over the total temperature and the accommodation coefficient. The routine returns nothing when no contracting inlet starts from the blocked state.

@@ -1,0 +1,35 @@
+\thispagestyle{empty}
+\begin{center}
+\vspace*{.9cm}{\textls[260]{\textsc{a research proposal}}}\\[1.3cm]
+\rule{\linewidth}{.6pt}\\[-10pt]\rule{\linewidth}{.6pt}\\[1.15cm]
+{\fontsize{21.5}{33}\selectfont\bfseries\textls[15]{The Knudsen--Kantrowitz Boundary\\Continuum-to-Rarefied Limits of\\Hypersonic Inlet Flows}\par}\vspace{.8cm}
+{\large\itshape When Can an Inlet Still Swallow Its Shock as the Air Thins?}\\[1.1cm]
+\rule{\linewidth}{.6pt}\\[-10pt]\rule{\linewidth}{1.4pt}\\[1.0cm]
+\includegraphics[width=.88\linewidth]{cover}\\[.7cm]
+{\textls[120]{\textsc{Pardhu Varma}}}\\[7pt]{\small\itshape Rarefied Gas Dynamics\ \ $\cdot$\ \ Computational Fluid Mechanics\ \ $\cdot$\ \ Hypersonic Propulsion}\\[1.0cm]
+{\textls[140]{\textsc{December 2026}}}
+\end{center}
+\clearpage\setcounter{page}{1}\pagenumbering{roman}
+\chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}\thispagestyle{plain}
+\input{ch/abstract}
+\clearpage
+\chapter*{Executive Summary}\addcontentsline{toc}{chapter}{Executive Summary}\thispagestyle{plain}
+\begin{center}\itshape\small The proposal in six parts.\end{center}\vspace{6pt}
+\newcommand{\espart}[3]{\par\noindent\begin{minipage}[t]{.12\linewidth}\raggedleft{\Large\bfseries #1}\end{minipage}\hspace{.04\linewidth}\begin{minipage}[t]{.78\linewidth}\textbf{#2}\\[3pt]\small #3\end{minipage}\par\vspace{16pt}}
+\input{ch/es}
+\clearpage
+\markboth{Contents}{}{\linespread{.88}\selectfont\tableofcontents\par}
+\clearpage\markboth{List of Figures}{}\listoffigures\addcontentsline{toc}{chapter}{List of Figures}
+\begingroup\let\clearpage\relax\vspace{26pt}\listoftables\addcontentsline{toc}{chapter}{List of Tables}\endgroup
+\chapter*{Nomenclature}\addcontentsline{toc}{chapter}{Nomenclature}\markboth{Nomenclature}{}
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.0}
+\textbf{Roman symbols}\\[4pt]
+\begin{tabular}{@{}p{2.7cm}p{10cm}@{}}\toprule
+$A,B,C_s,\Knc,E$&constants of the formula (Table~\ref{tab:const})\\$C$&capture: throat mass flow over $\rho_\infty u_\infty H$; Chapman--Rubesin ratio (Section~\ref{sec:bl})\\$\Dd$&discharge factor of the unstarted inlet; $\Dd_v$, $\Dd_m$, its viscous and molecular parts\\$f,S,\theta$&boundary-layer stream function, total-enthalpy and temperature ratios\\$H,H_t$&entrance and throat height\\$h_0$&total enthalpy\\$K$&slip parameter\\$k_t$&ratio of throat Knudsen number to $\Kn/\eta$\\$\Kn$&Knudsen number, $\lambda_\infty/H$\\$L_t$&length of the throat section\\$M,\Minf$&local and free-stream Mach number\\$P$&collisionless transmission\\$\mathrm{Pr}$&Prandtl number\\$R$&gas constant\\$\Rey_H$&Reynolds number based on $H$\\$T,T_0,T_w$&static, total and wall temperature\\$q$&chance that a diffusely re-emitted molecule leaves through the throat\\$u,v$&velocity components\\$z$&bridge weight, $(\Kn/\Knc)^2$ (equation~\ref{eq:F2})\\\bottomrule\end{tabular}\\[14pt]
+\textbf{Greek symbols}\\[4pt]
+\begin{tabular}{@{}p{2.7cm}p{10cm}@{}}\toprule
+$\alpha$&length of the converging section over $H$\\$\gamma$&ratio of specific heats\\$\delta^*$&displacement thickness\\$\varepsilon$&fraction of wall heat exchange completed\\$\eta$&throat ratio, $H_t/H$\\$\etaK,\etaKK$&Kantrowitz limit; Knudsen--Kantrowitz boundary\\$\lambda$&mean free path\\$\Lambda$&total duct length over $H$, $\alpha+L_t/H$\\$\mu,\rho$&viscosity, density\\$\xi$&Levy--Lees streamwise coordinate\\$\sigma$&accommodation coefficient (fraction of diffuse reflection)\\$\tw$&wall temperature ratio, $T_w/T_0$; $\tw^*$, its neutral value\\$\omega$&viscosity exponent\\\bottomrule\end{tabular}\\[14pt]
+{\footnotesize Subscripts: $\infty$, free stream; $e$, edge of the boundary layer; $t$, throat; $w$, wall; 0, total (stagnation) value.}\\[12pt]
+\textbf{Abbreviations}\\[4pt]
+\begin{tabular}{@{}p{2.7cm}p{10cm}@{}}\toprule
+DSMC&direct simulation Monte Carlo\\NS&Navier--Stokes equations\\VHS&variable hard sphere\\\bottomrule\end{tabular}\end{center}

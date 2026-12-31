@@ -1,0 +1,62 @@
+\chapter{Work Plan, Risks and Conclusion}\label{ch:plan}
+\section{Work Packages and Timeline}
+\first{T}{he work} is planned over nine months in five packages (Figure~\ref{fig:gantt}). The first result that can stand alone, the discharge factor for hot and cold walls, is complete after month four.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.88cm,y=.46cm]
+\foreach \m in {1,...,9} \node[font=\footnotesize] at (\m-.5,.55) {\m};\node[font=\footnotesize] at (4.5,1.25) {\textsc{Month}};
+\draw (0,0) rectangle (9,1.75);\draw (0,1)--(9,1);\foreach \m in {1,...,8}{\draw[mid!60,densely dotted] (\m,0)--(\m,-8.2);\draw (\m,0)--(\m,1);}\draw (0,0) rectangle (9,-8.2);
+\def\bar#1#2#3#4#5{\fill[#5!80,rounded corners=1pt] (#2,-#1+.24) rectangle (#3,-#1-.24);\node[lab,left] at (-.15,-#1) {#4};}
+\def\ms#1#2#3{\node[diamond,fill=black,inner sep=2pt] at (#2,-#1) {};\node[lab,left,font=\footnotesize\itshape] at (-.15,-#1) {#3};}
+\bar{.7}{0}{2}{WP1 Verified particle code}{navy}\bar{1.7}{1}{4}{WP2 Studies 1 and 2}{teal}\ms{2.7}{4}{M1 Discharge-factor map}
+\bar{3.7}{2}{6}{WP3 Slip Navier--Stokes solver}{navy}\bar{4.7}{4}{7}{WP4 Studies 3 and 5}{gold}\ms{5.7}{7}{M2 Boundary and hysteresis map}
+\bar{6.7}{6}{9}{WP5 Study 4, report, release}{brick}\ms{7.6}{9}{M3 Report and data release}
+\end{tikzpicture}
+\caption[Project timeline]{Project timeline over nine months, with three milestones.}\label{fig:gantt}\end{figure}
+
+\textbf{WP1.} Parallel particle solver; external reference cases; independent comparison with an established open-source DSMC code. \textbf{WP2.} Sweeps of $\Kn$, $\tw$, $\sigma$ and $\alpha$ at three Mach numbers. \textbf{WP3.} Viscous terms and slip walls in the author's finite-volume solver, checked on a flat plate and then against DSMC at $\Kn=0.01$. \textbf{WP4.} Direct starting map, hysteresis, tunnel charts and comparison with published measurements. \textbf{WP5.} Three-dimensional and coupled cases, fitted form for $\Dd$, report.
+
+\section{Deliverables and Acceptance}
+Each package ends with something that can be checked by a person who did not do the work (Table~\ref{tab:deliv}).
+\begin{table}[!htbp]\centering\caption{Deliverables and the test each must pass}\label{tab:deliv}\small
+\begin{tabularx}{\linewidth}{@{}lL{4.6cm}Y@{}}\toprule&\thd{Deliverable}&\thd{Accepted when}\\\midrule
+WP1&Parallel solver with test suite&all entries of Table~\ref{tab:verif} pass, and six inlet cases agree with an independent code within 2\%\\
+WP2&Discharge factor for four wall temperatures and three surfaces&every point has drift below 0.5\% and two seeds\\
+WP3&Slip Navier--Stokes solver&agrees with the particle method at $\Kn=0.01$ within 3\% and with boundary-layer theory at $10^{-4}$ within 1\%\\
+WP4&Starting map, hysteresis map, tunnel chart&boundary known to $\pm0.01$ in $\eta$ at 24 points\\
+WP5&Revised formula, report, archive&blind error reported on at least 30 new cases\\\bottomrule\end{tabularx}\end{table}
+
+\section{Reproducibility}
+All code, run lists and histories are released with the document that uses them. Four rules are followed, three of which were learned in the pilot.
+\begin{enumerate}
+\item Every run is identified by its physical parameters, its numerical parameters and its random seed, and can be repeated from one line of a run list.
+\item Runs are classified only by a rule fixed in advance, never by inspection. The present rule is the threshold on capture and the drift.
+\item A formula is frozen before the cases that test it are chosen, and the cases are drawn by a random generator with a recorded seed.
+\item Superseded data are kept and marked. The small-domain runs that were replaced (Section~\ref{sec:domain}) are archived with the rest.
+\end{enumerate}
+
+\section{Resources}
+The pilot used about seven hours on two cores, including the runs that had to be repeated. A machine with 16 cores is sufficient for the two-dimensional matrix. The three-dimensional cases of Study 4 need occasional cluster time and are the first to be reduced if it is not available.
+
+\section{Risks}
+Table~\ref{tab:risk} lists what could go wrong and what would be done.
+\begin{table}[!htbp]\centering\caption{Risk register}\label{tab:risk}\small
+\begin{tabularx}{\linewidth}{@{}L{4.1cm}cY@{}}\toprule\thd{Risk}&\thd{Level}&\thd{Response}\\\midrule
+Gap closed by a paper not found in the search&Medium&Repeat the search with library access in month 1; the hysteresis limit and the factor $\Dd$ are the fallback claims\\
+Particle runs too costly for $\Kn<0.01$&High&Slip Navier--Stokes solver covers this range; overlap checked at $\Kn=0.01$\\
+Result depends on the vacuum exhaust&Medium&Repeat selected cases with a finite exit pressure below the choking value\\
+Accommodation poorly known for real surfaces&High&Report results as a function of $\sigma$; no single value is claimed\\
+Starting is unsteady near the boundary&Medium&Longer runs and several seeds near the limit; report an interval\\
+Restart window is an artefact of one code&Medium&First task of Study 1 is an independent repetition; claim withdrawn if it fails\\
+Two-dimensional results mislead&Medium&Three-dimensional checks in Study 4; claims limited to planar inlets\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{How Each Outcome Would Be Used}
+If the restart window is confirmed by a second code, it is a new regime for small inlets with smooth walls and the strongest result available. If it is not, the boundary still has a measured upper end, and designers know that rarefaction will not rescue a choked inlet. If the cold-wall gain is confirmed, short-duration tunnels with cold walls have been giving optimistic starting limits for low-density flight, which matters whether or not any valley exists. None of these outcomes depends on the others.
+
+\section{Conclusion}
+The Kantrowitz limit is a statement about a gas with no mean free path. This proposal defines what replaces it when the mean free path is finite: a boundary $\etaKK=\etaK/\Dd$, in which one factor carries viscosity, heat transfer, slip and molecular transmission. First computations show that the factor lies on either side of one according to the temperature of the wall, that a wall at about a quarter of the total temperature is neutral, and that one series of measurements predicts the limit seen in direct runs to within 3\%. A formula with five constants reproduces the factor over six parameters. On sixteen new cases, drawn at random after its constants were fixed, its root-mean-square error is 3.6\%.
+
+The picture that started the project, an inlet that unstarts and restarts as the air thins, turned out to be right in principle and rare in practice. It needs hot walls much smoother than ordinary metal. On ordinary walls the distinction between started and unstarted ends between $\Kn=0.1$ and $0.3$, and thinner air does not help.
+
+What remains is to turn a pilot into a map. The codes exist, the checks are in place, the closest competitor is identified, and every hypothesis can be proved wrong with the runs listed in Table~\ref{tab:matrix}.

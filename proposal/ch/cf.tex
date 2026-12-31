@@ -1,0 +1,101 @@
+\chapter{A Closed Formula for the Boundary}\label{ch:formula}
+\section{What the Formula Must Do}
+\first{A}{ map} answers questions about the cases it contains. A formula answers questions about the others, and it shows which influences matter. It is also easier to refute, since one new case is enough. Five requirements were set before any fitting was done.
+\begin{enumerate}
+\item It reduces to the Kantrowitz limit as $\Kn\to0$.
+\item It has the layer-regime scaling $\Dd-1\propto\Kn^{1/2}$, with a coefficient that changes sign with wall temperature.
+\item Slip divides the friction term by a factor that grows with $\frac{2-\sigma}{\sigma}\Kn^{1/2}$.
+\item It approaches collisionless transmission as $\Kn\to\infty$.
+\item It uses only quantities a designer knows, and few enough constants to be remembered.
+\end{enumerate}
+
+\section{The Formula}
+The boundary is the solution $\eta=\etaKK$ of
+\begin{equation}\eta\,\Dd=\etaK(\Minf),\label{eq:F1}\end{equation}
+with $\etaK$ from \eqref{eq:kant}. The discharge factor joins a viscous and a molecular part,
+\begin{equation}\boxed{\ \Dd=\frac{\Dd_v+z\,\Dd_m}{1+z},\qquad z=\left(\frac{\Kn}{\Knc}\right)^{2}\ }\label{eq:F2}\end{equation}
+\begin{equation}\boxed{\ \Dd_v=\exp\left\{\frac{\sqrt{\Lambda\Kn}}{\eta}\left[A\,(1-\tw)-\frac{B\,\tw}{1+C_s\,\frac{2-\sigma}{\sigma}\sqrt{\Kn/\eta}}\right]\right\}\ }\label{eq:F3}\end{equation}
+\begin{equation}\boxed{\ \Dd_m=\etaK\,\eta^{\,E\sigma-1}\ }\label{eq:F4}\end{equation}
+Here $\Lambda$ is the total length of the duct, converging part and throat section, divided by $H$. The five constants are listed in Table~\ref{tab:const}.
+
+\begin{table}[!htbp]\centering\caption{Constants of the formula}\label{tab:const}\small
+\begin{tabularx}{\linewidth}{@{}cccY@{}}\toprule&\thd{Value}&\thd{Uncertainty}&\thd{Meaning}\\\midrule
+$A$&0.23&0.01&gain from cooling by the wall\\$B$&0.85&0.03&loss from friction on a warm wall\\$C_s$&0.70&0.07&relief of friction by slip\\$\Knc$&0.80&0.06&Knudsen number at which molecular transmission takes over\\$E$&0.85&0.02&loss per diffuse reflection in the collisionless limit\\\bottomrule\end{tabularx}
+\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize Least-squares fit to 137 runs, rounded. Uncertainties are standard deviations from 300 bootstrap samples of the runs.\end{minipage}\end{table}
+
+\section{Where Each Term Comes From}
+\textbf{The group $\sqrt{\Lambda\Kn}/\eta$.} The displacement thickness of a laminar layer of length $L$ is proportional to $\sqrt{L\lambda}$, and its effect on the throat is $\delta^*/H_t$. In units of $H$ this is $\sqrt{\Lambda\Kn}/\eta$. No exponent has been fitted.
+
+\textbf{The bracket.} The first term is the gain from dense, cooled gas, proportional to the temperature deficit of the wall. The second is friction. It is proportional to $\tw$ because the volume occupied by the slow layer is proportional to its temperature. Setting the bracket to zero gives the neutral wall temperature
+\begin{equation}\tw^*=\frac{A}{A+B/s},\qquad s=1+C_s\,\frac{2-\sigma}{\sigma}\sqrt{\Kn/\eta},\label{eq:neutralF}\end{equation}
+which is 0.21 as $\Kn\to0$ and 0.25 at $\Kn=0.1$ for $\sigma=1$, $\eta=0.5$.
+
+\textbf{The exponential.} To first order $\Dd_v=1+x[\ldots]$, the result for thin layers. Two thick layers that share a throat do not reduce it to a negative area, and the exponential respects this. It was chosen over four other forms with the same expansion because it fitted best; there is no deeper argument for it.
+
+\textbf{The slip factor.} The ratio of slip length to layer thickness is $\frac{2-\sigma}{\sigma}\lambda/\delta\propto\frac{2-\sigma}{\sigma}\Kn^{1/2}$, as in \eqref{eq:slipscale}.
+
+\textbf{The molecular part.} Equation~\eqref{eq:P2} divided by $\eta/\etaK$.
+
+\textbf{The bridge.} The weights $1/(1+z)$ and $z/(1+z)$ interpolate between two known limits. The power 2 is the integer that fitted best.
+
+Figure~\ref{fig:anatomy} shows the parts and their sum.
+\begin{figure}[!htbp]\centering\includegraphics[width=.96\linewidth]{anatomy}
+\caption[Anatomy of the formula]{Anatomy of the formula at $\Minf=6$, $\eta=0.5$, $\alpha=1$. Friction and cooling multiply to give the viscous part, which is then bridged to the molecular value.}\label{fig:anatomy}\end{figure}
+
+\section{Limits and Consequences}
+\textbf{Small $\Kn$.} Inserting $\eta=\etaK$ in the exponent gives an explicit first approximation,
+\begin{equation}\frac{\etaKK}{\etaK}\simeq1+\frac{\sqrt{\Lambda\Kn}}{\etaK}\left[B\,\tw-A\,(1-\tw)\right].\label{eq:F5}\end{equation}
+For a hot diffuse wall ($\tw=0.875$) and $\Lambda=1.3$ at Mach 6 the correction is $1.28\,\sqrt{\Kn}$. A shift of 1\% is reached at $\Kn\approx6\times10^{-5}$ and one of 5\% at about $1.5\times10^{-3}$. This is a practical answer to the question of when rarefaction can be ignored.
+
+\textbf{Large $\Kn$.} With $\Dd\to\Dd_m$ equation~\eqref{eq:F1} becomes $\eta^{E\sigma}=1$, whose only solution for $\sigma>0$ is $\eta=1$. In the molecular limit no contraction starts, in agreement with Proposition~\ref{prop:fm}.
+
+\textbf{No solution.} If $\eta\Dd<\etaK$ for all $\eta<1$, no contracting inlet starts from the blocked state. For hot diffuse walls this happens above $\Kn\approx0.9$.
+
+\section{How to Use It}
+Equation~\eqref{eq:F1} is implicit but mild. Algorithm~\ref{alg:kk} converges in three or four steps in the range of the fit.
+
+\begin{algorithm}[!htbp]
+\KwIn{$\Minf,\Kn,\Lambda,\tw,\sigma$}\KwOut{$\etaKK$}
+$\eta\leftarrow\etaK(\Minf)$ from \eqref{eq:kant}\;
+\Repeat{$\eta$ changes by less than $10^{-3}$}{evaluate $\Dd(\eta)$ from \eqref{eq:F2}--\eqref{eq:F4}\;$\eta\leftarrow\etaK/\Dd$\;\If{$\eta>1$}{\Return no contracting inlet starts\;}}
+\caption{Evaluation of the Knudsen--Kantrowitz boundary}\label{alg:kk}\end{algorithm}
+
+\textbf{Example.} Take $\Minf=6$, $\Kn=0.05$, $\alpha=1$ with a throat section of $0.3H$, $\tw=0.6$, $\sigma=1$. Then $\etaK=0.634$ and $\Lambda=1.3$. At $\eta=0.634$ the group is $\sqrt{0.065}/0.634=0.402$ and the slip factor $1+0.7\times0.281=1.197$. The bracket is $0.23\times0.4-0.85\times0.6/1.197=-0.334$, so $\Dd_v=e^{-0.134}=0.874$. The bridge weight $z=0.0039$ is negligible. The first iterate is $\eta=0.634/0.874=0.726$. The next are 0.715, 0.716 and 0.716. The inlet needs a throat ratio of 0.72 to start, 13\% more than the classical value.
+
+\section{Agreement with the Runs Used for the Fit}
+The constants were fitted to the 137 suitable runs that existed at the time. Six more came from the restart study. Over all 143 the root-mean-square difference between formula and particle results is 3.2\%, and over the 123 with $\eta\ge0.5$ it is 2.8\% (Figures~\ref{fig:formula} and \ref{fig:parity}a). For comparison, setting $\Dd=1$, which is what the use of the classical limit amounts to, gives 33\%. The largest single error for $\eta\ge0.5$ is 7.7\%.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.97\linewidth]{formula}
+\caption[The formula and the particle results]{Discharge factor at $\eta=0.5$, $\alpha=1$, $\Minf=6$. Symbols: particle method. Lines: formula. Bars at right: molecular limit \eqref{eq:F4}.}\label{fig:formula}\end{figure}
+
+Table~\ref{tab:fbound} compares the boundary itself with the observed limits of Table~\ref{tab:bound}. The formula is less accurate than the direct use of a measured discharge factor, as it must be. Differences reach 5\%, and for the hot wall the shift is always underestimated.
+\begin{table}[!htbp]\centering\caption{Starting limit $\etaKK$ from the formula and from direct runs, $\Minf=6$, $\alpha=1$, $\sigma=1$}\label{tab:fbound}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule&\multicolumn{3}{c}{\thd{Cold wall}}&\multicolumn{3}{c}{\thd{Hot wall}}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}$\Kn$&formula&observed&difference&formula&observed&difference\\\midrule
+0.01&0.625&0.648&$-3.5\%$&0.706&0.724&$-2.5\%$\\0.03&0.617&0.619&$-0.3\%$&0.748&0.773&$-3.2\%$\\0.1&0.602&0.580&$+3.8\%$&0.817&0.844&$-3.2\%$\\0.3&0.593&0.577&$+2.8\%$&0.907&0.957&$-5.2\%$\\\bottomrule\end{tabular}\end{table}
+
+\section{A Blind Test}\label{sec:blind}
+Agreement with the data used for a fit proves little. The constants were therefore frozen, and sixteen new cases were then drawn by a random-number generator with a recorded seed. All six parameters were varied at once: Mach number between 4.5 and 10, Knudsen number between 0.02 and 2, throat ratio 0.5 to 0.8, length 0.6 to 1.9, wall temperature 0.2 to 0.95 and accommodation 0.2 to 1. Mach numbers above 8, and most combinations of the other parameters, lie outside the data of the fit.
+
+The result is given in Table~\ref{tab:blind} and Figure~\ref{fig:parity}(b). The root-mean-square error is 3.6\%, close to that of the fit. Thirteen of the sixteen cases lie within 5\%, and the largest error is 6.7\%. The mean error is $+1.1\%$. Using the classical limit without correction, $\Dd=1$, gives a root-mean-square error of 28\% for the same cases. The three cases outside 5\% all have $\Kn$ between 0.19 and 0.32, where the two parts of the formula are bridged; two of them also have low accommodation. Hypothesis~\ref{hyp:formula} is thereby supported by a first, small test.
+
+\begin{table}[!htbp]\centering\caption{The blind test: sixteen random cases computed after the constants were frozen}\label{tab:blind}\footnotesize
+\begin{tabular}{@{}cccccccccc@{}}\toprule$\Minf$&$\Kn$&$\eta$&$\alpha$&$\tw$&$\sigma$&$C$&$\Dd$, runs&$\Dd$, formula&error\\\midrule
+\csname @@input\endcsname ch/blindrows.tex 
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth]{parity}
+\caption[Formula against particle method]{Discharge factor from the formula against the particle method, for (a) the runs used in the fit and (b) the blind cases. The band marks $\pm5\%$.}\label{fig:parity}\end{figure}
+
+\section{The Boundary as a Surface}
+Figure~\ref{fig:surface} draws the boundary at Mach 6. Panel (a) is the central result of this proposal in one picture. The heavy line, along which the classical limit is exact, separates a region where thin air helps from a region where it hurts. It runs nearly level at $\tw\approx0.25$ for two decades of Knudsen number and then drops, because molecular losses act at any wall temperature. Panel (b) shows how much of the penalty on a hot wall is due to the state of its surface.
+\begin{figure}[!htbp]\centering\includegraphics[width=.88\linewidth]{surface}
+\caption[The Knudsen--Kantrowitz boundary as a surface]{The boundary $\etaKK$ from the formula at $\Minf=6$, $\alpha=1$: (a) diffuse wall, against Knudsen number and wall temperature; (b) hot wall, against Knudsen number and accommodation. Heavy line: $\etaKK=\etaK$. Grey: no contracting inlet starts from the blocked state.}\label{fig:surface}\end{figure}
+
+\section{Where the Formula Fails}
+\textbf{The restart window.} For smooth walls the particle runs show $\Dd$ rising above its molecular limit near $\Kn=1$ (Figure~\ref{fig:formula}a, $\sigma=0.1$). The formula has no term for this overshoot. For the inlet of Chapter~\ref{ch:restart} it predicts the loss of starting correctly, between $\Kn=0.01$ and 0.1, but then gives a level capture of 0.92 to 0.93 and no restart. It must not be used to look for one.
+
+\textbf{Narrow throats.} For $\eta<0.4$ errors reach 12\%. The converging wall is then steep and turns molecules back.
+
+\textbf{The continuum end.} The neutral temperature of the formula tends to 0.21 as $\Kn\to0$, while boundary-layer theory gives 0.145. No data below $\Kn=0.01$ entered the fit. Below that value the formula should be read as an extrapolation.
+
+\textbf{Outside its physics.} Back-pressure, external compression, side walls, turbulence, vibration and chemistry are absent.

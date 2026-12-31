@@ -1,0 +1,87 @@
+\chapter{Introduction}
+\section{Motivation}
+\first{A}{ supersonic inlet} must first swallow a shock. When a hypersonic vehicle or a wind-tunnel model is brought up to speed, a strong shock forms ahead of the contracting duct, and the gas behind it has to pass through the throat. If the throat is too small the gas cannot pass, the shock stays outside and most of the air spills around the lip. In 1945 Kantrowitz and Donaldson gave the condition under which the shock is swallowed \cite{Kantrowitz1945}. It depends on Mach number alone, and it is still the first number a designer computes \cite{ImDo2018}.
+
+The condition contains no length. It assumes a gas without viscosity, heat conduction or a mean free path, so it gives the same answer for a two-metre engine at 25\,km and a two-centimetre model at 70\,km. Those flows are not alike. In the second the mean free path is a few per cent of the inlet height, the boundary layers fill the duct, gas slips along the walls and the shock has a visible thickness. The number that measures all of this is the Knudsen number, the ratio of mean free path to inlet height.
+
+This proposal asks what happens to the Kantrowitz limit as the Knudsen number rises from zero to the free-molecular regime. We call the resulting surface, in the space of Mach number, Knudsen number and throat ratio, the \emph{Knudsen--Kantrowitz boundary} (Figure~\ref{fig:idea}).
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[scale=1.0]
+\foreach \s/\t in {0/started,7.6/unstarted}{\begin{scope}[xshift=\s cm]
+\fill[navy!4] (-1.5,-1.75) rectangle (5.2,1.75);
+\fill[wall] (0,1)--(3,.55)--(4.2,.55)--(4.2,.68)--(3,.68)--cycle;\fill[wall] (0,-1)--(3,-.55)--(4.2,-.55)--(4.2,-.68)--(3,-.68)--cycle;
+\foreach \y in {-1.3,-.65,0,.65,1.3} \draw[->,navy,line width=.7pt] (-1.4,\y)--(-.6,\y);
+\node[lab,anchor=north] at (1.8,-1.85) {\textit{\t}};\draw[mid,densely dashed] (-1.5,0)--(5.2,0);
+\end{scope}}
+\draw[shk] (0,1)--(2.05,0)--(3.1,-.52);\draw[shk] (0,-1)--(2.05,0)--(3.1,.52);
+\fill[gold,opacity=.55] (0,1)..controls(1.5,.68)..(3,.40)--(4.2,.36)--(4.2,.55)--(3,.55)--cycle;\fill[gold,opacity=.55] (0,-1)..controls(1.5,-.68)..(3,-.40)--(4.2,-.36)--(4.2,-.55)--(3,-.55)--cycle;
+\draw[<->,mid] (.12,-.93)--(.12,.93);\node[lab] at (.42,.0) {$H$};\draw[<->,mid] (4.55,-.55)--(4.55,.55);\node[lab] at (4.9,.18) {$H_t$};
+\draw[<->,mid] (0,1.38)--(3,1.38) node[midway,above,lab,black]{$\alpha H$};
+\begin{scope}[xshift=7.6cm]
+\draw[shk] (.35,1.72)..controls(-.25,1.05) and (-.42,.6)..(-.42,0)..controls(-.42,-.6) and (-.25,-1.05)..(.35,-1.72);
+\fill[plum,opacity=.16] (0,1)--(3,.55)--(4.2,.55)--(4.2,-.55)--(3,-.55)--(0,-1)--cycle;
+\draw[->,brick,line width=.8pt] (-.2,1.0) to[bend left=10] (.75,1.45);\draw[->,brick,line width=.8pt] (-.2,-1.0) to[bend right=10] (.75,-1.45);\node[lab,brick] at (1.35,1.5) {spill};
+\node[lab] at (1.55,.22) {subsonic};\draw[plum,densely dashed] (4.2,-.55)--(4.2,.55);\node[lab,plum] at (4.68,.22) {sonic};
+\end{scope}
+\end{tikzpicture}
+\caption[The two states of a contracting inlet]{The two states of a contracting inlet at the same Mach number (schematic). Left: started, with internal oblique shocks and supersonic boundary layers. Right: unstarted, with a detached shock, spillage and a sonic throat. The Kantrowitz limit is the throat ratio $\eta=H_t/H$ above which the right-hand state cannot persist.}\label{fig:idea}\end{figure}
+
+\section{Why the Answer Is Not Obvious}
+The simplest expectation is that thinner air makes starting harder. Reynolds number falls, boundary layers thicken, the effective throat shrinks. A second expectation points the other way: at higher Knudsen number the gas slips along the wall, the layer is relieved and the inlet might recover. If both are true, an inlet could unstart in mid-climb and start again higher up. That picture, an \emph{unstart--restart valley}, is what first motivated this work.
+
+Pilot computations made for this proposal (Chapter~\ref{ch:pilot}) support part of it and overturn part of it. With a hot wall, the flow that a contracted inlet can pass does have a minimum. It lies in the transitional regime, between $\Kn=0.3$ and 1, and not in the slip regime where it was expected. On ordinary, diffusely reflecting walls the inlet never regains the full stream. On very smooth hot walls it does, and a fixed inlet that starts, fails and starts again has been found (Chapter~\ref{ch:restart}). When the wall is cold the behaviour is \emph{reversed}: up to $\Kn\approx0.3$ the unstarted inlet passes more gas as the air thins, and its starting limit moves in the favourable direction. The temperature of the wall, which the classical theory does not mention, decides the sign of the effect.
+
+\needspace{14\baselineskip}\section{Problem Statement}
+\begin{keybox}{Problem Statement}
+The Kantrowitz limit is used across the whole flight and test envelope, but it is derived for zero Knudsen number. It is not known how the limit moves with Knudsen number, how wall temperature, surface accommodation, inlet length and Mach number change that movement, whether it is monotonic, or at what Knudsen number the distinction between a started and an unstarted inlet ceases to have meaning.
+\end{keybox}
+
+\section{Research Questions}
+\begin{rques} How does the starting limit of a planar contracting inlet vary with Knudsen number from the continuum to the free-molecular regime, and is the variation monotonic?\end{rques}
+\begin{rques} How do wall temperature and momentum accommodation set the sign and size of the shift?\end{rques}
+\begin{rques} Over what range of Knudsen number do started and unstarted states coexist, and where does that hysteresis end?\end{rques}
+\begin{rques} Can the shift be predicted by a single measurable quantity, the discharge factor of the unstarted inlet, computed from slip Navier--Stokes theory at the continuum end and from kinetic theory at the other?\end{rques}
+
+\section{Five Directions, One Quantity}
+The programme has five studies. Each addresses a different community, but all of them measure the same quantity, so that they form one map and not five projects.
+\begin{enumerate}
+\item \textbf{Slip relief and the valley.} Ducts with hot, smooth walls, in which an unstart--restart window has been found.
+\item \textbf{Wall temperature.} Whether cooling moves the limit in the favourable direction, and by how much.
+\item \textbf{Low-density ground testing.} When a small model fails to start because of the tunnel and not the design.
+\item \textbf{Micro-scale inlets.} The same Knudsen numbers reached at ordinary pressure by reducing size.
+\item \textbf{The rarefied end.} How a choking limit dissolves into molecular transmission.
+\end{enumerate}
+
+\section{Expected Contributions}
+In order of confidence, the project is expected to deliver:
+\begin{enumerate}
+\item an open particle solver and a verified data set for planar inlets over four decades of Knudsen number;
+\item a definition of the Knudsen--Kantrowitz boundary that remains usable when boundary layers fill the duct;
+\item a map of the starting limit against Knudsen number, wall temperature, accommodation, length and Mach number;
+\item a measured upper end of the hysteresis region, beyond which ``unstart'' is no longer a distinct state;
+\item a closed formula for the boundary with a stated, blind-tested error;
+\item a correction chart for low-density wind-tunnel models.
+\end{enumerate}
+\section{Three Cases That Motivate the Work}
+\textbf{A tunnel model.} An inlet of height 1\,cm is tested at Mach 6 at a density equal to that at 60\,km. Its Knudsen number is about 0.024. The wall is at room temperature while the total temperature may be 1000\,K or more, so $\tw\approx0.3$. The classical limit says that a throat ratio of 0.634 is enough. The factor $\Dd$ for this case is within a few per cent of one, and the test is a fair one. If the same model is left in the stream until its wall approaches the recovery temperature, $\Dd$ falls below 0.85 and the required throat ratio rises to about 0.74.
+
+\textbf{A climbing vehicle.} An inlet of height 10\,cm crosses $\Kn=10^{-2}$ near 70\,km and $10^{-1}$ near 85\,km. A radiatively cooled wall at 1000\,K in a Mach 10 stream has $\tw\approx0.25$, close to the value at which the shift changes sign. Whether the limit moves up or down depends on the thermal design.
+
+\textbf{A micro-inlet.} A silicon inlet 10\,$\mu$m high in room air has $\Kn\approx0.007$. Its wall temperature is fixed by conduction in the substrate, and its Knudsen number by its size. The same boundary applies with no change of theory.
+
+Table~\ref{tab:cases} puts numbers to them with the formula derived in Chapter~\ref{ch:formula}. The cases differ by four orders of magnitude in size, but in the variables of this proposal they are neighbours.
+
+\begin{table}[!htbp]\centering\caption{Three motivating cases, evaluated with the formula of Chapter~\ref{ch:formula} for $\alpha=1$, $\sigma=1$}\label{tab:cases}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule\thd{Case}&$\Minf$&$\Kn$&$\tw$&$\etaK$&$\Dd$ at $\etaK$&$\etaKK$\\\midrule
+Tunnel model, 1\,cm, cold&6&0.024&0.30&0.634&0.98&0.65\\
+\quad same, soaked&6&0.024&0.90&0.634&0.83&0.74\\
+Vehicle, 10\,cm, 80\,km, cooled&10&0.038&0.25&0.613&1.00&0.62\\
+\quad same, hot wall&10&0.038&0.50&0.613&0.91&0.67\\
+Micro-inlet, 10\,$\mu$m, room air&4&0.007&0.70&0.672&0.93&0.72\\\bottomrule\end{tabular}\end{table}
+
+\section{How This Document Is Organised}
+Chapter~\ref{ch:lit} reviews what is known and states the gap. Chapter~\ref{ch:theory} defines the boundary and derives its limits. Chapter~\ref{ch:method} describes the codes and their verification. Chapter~\ref{ch:pilot} reports the pilot computations. Chapter~\ref{ch:restart} tests the most striking prediction, an inlet that unstarts and restarts. Chapter~\ref{ch:formula} condenses the results into one formula and tests it blind. Chapter~\ref{ch:use} applies the formula. Chapters~\ref{ch:studies} and \ref{ch:plan} set out the five studies and the plan. The appendices hold derivations, all run data and a listing of the formula.
+
+\section{Scope}
+The inlet is planar, all compression is internal, the gas is a single diatomic species with $\gamma=1.4$, and the throat exhausts to low pressure. External ramps, back-pressure, three-dimensional corners, vibration and chemistry are left to later work. The shift found here therefore belongs to the inlet itself and not to an engine behind it.

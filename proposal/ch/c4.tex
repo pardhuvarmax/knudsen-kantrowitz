@@ -1,0 +1,110 @@
+\chapter{Numerical Methods and Verification}\label{ch:method}
+\section{Particle Method}
+\first{T}{he reference} method is direct simulation Monte Carlo \cite{Bird1994}, written for this proposal in about 170 lines of C. Molecules follow the variable-hard-sphere model with viscosity exponent $\omega=0.74$ and carry two rotational degrees of freedom, so that $\gamma=1.4$. Rotational energy is exchanged by the Borgnakke--Larsen scheme \cite{BorgnakkeLarsen1975} in one collision out of five. Collision pairs are chosen by the no-time-counter method, taking the nearest of up to six candidates in the cell. Half the inlet is computed, with a symmetry plane, free stream entering at an upstream and an upper boundary, and vacuum beyond the throat section. The computational domain and its boundary conditions are drawn in Figure~\ref{fig:domain}. The walls have zero thickness, and cells that they cut are divided so that gas inside and outside never collides.
+
+The Knudsen number of equation~\eqref{eq:lam} is based on viscosity. The mean free path of the collision model is $0.825$ times that value, and all results are quoted in terms of \eqref{eq:lam}.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[scale=2.05]
+\fill[navy!5] (-1.7,0) rectangle (1.3,2.0);
+\fill[wall] (0,.5)--(1,.25)--(1.3,.25)--(1.3,.32)--(1,.32)--(0,.56)--cycle;
+\draw[navy,line width=1pt] (-1.7,0)--(-1.7,2.0)--(1.3,2.0);\draw[mid,densely dashed,line width=.8pt] (-1.7,0)--(1.3,0);\draw[brick,line width=1pt] (1.3,0)--(1.3,.25) (1.3,.32)--(1.3,2.0);
+\foreach \y in {.3,.8,1.3,1.8} \draw[->,navy] (-2.05,\y)--(-1.75,\y);
+\node[lab,navy,align=center] at (-.35,1.72) {free stream: drifting Maxwellian};\node[lab,mid] at (-.75,-.13) {symmetry: specular reflection};\node[lab,brick,align=left,anchor=west] at (1.36,1.2) {vacuum: molecules\\leave, none return};\node[lab,anchor=west] at (.05,.74) {wall: $T_w$, $\sigma$};
+\draw[<->,mid] (-.12,0)--(-.12,.5) node[midway,left,lab,black]{$H/2$};\draw[<->,mid] (-1.7,.98)--(0,.98) node[midway,above,lab,black]{$X$};\draw[<->,mid] (-1.45,0)--(-1.45,.96);\draw[mid] (-1.45,1.12)--(-1.45,2.0);\node[lab] at (-1.32,1.45) {$Y$};\draw[densely dotted,mid] (0,.56)--(0,.98);
+\end{tikzpicture}
+\caption[Computational domain]{Computational domain of the particle method (upper half of the inlet). For $\Kn\le0.1$ the outer boundaries are at $X=0.8H$ and $Y=1.25H$. For $\Kn\ge0.2$ they are at $X=2.4H$ and $Y=3H$, for the reason given in Section~\ref{sec:domain}.}\label{fig:domain}\end{figure}
+
+One time step consists of the operations in Algorithm~\ref{alg:dsmc}. Molecules first move freely and interact with walls and boundaries, then are sorted into cells, then collide in pairs. The separation of motion and collision is the defining approximation of the method, and it requires that the time step be shorter than the local collision time and the cell smaller than the local mean free path. The time step is the smaller of $0.45\,\Delta x/(u_\infty+2\sqrt{RT_\infty})$ and $0.3$ of the free-stream mean collision time.
+
+\begin{algorithm}[!htbp]
+\KwIn{geometry $(\eta,\alpha)$; state $(\Minf,\Kn,\tw,\sigma)$; cell size, particles per cell, run time; initial state}
+\KwOut{history of capture $C(t)$; time-averaged density, velocity and temperature fields}
+Fill the domain with free stream; if the start is blocked, fill the duct with stagnant shocked gas\;
+\For{each time step}{
+\ForEach{molecule}{move it; at a wall re-emit it diffusely at $T_w$ with probability $\sigma$, otherwise reflect it; at the axis reflect it; at an open boundary delete it and, if it left through the throat, count it\;}
+insert new molecules at the free-stream boundaries, with the flux of a drifting Maxwellian\;
+sort molecules into cells; a cell cut by a wall is split into an inner and an outer part\;
+\ForEach{cell part}{choose the number of candidate pairs by the no-time-counter rule\;
+\ForEach{candidate pair}{take as partner the nearest of up to six molecules; accept with probability $\sigma_Tg/(\sigma_Tg)_{\max}$; exchange rotational energy in one collision of five; scatter isotropically\;}}
+in the second half of the run, add to the averages\;}
+\caption{Particle method for the inlet}\label{alg:dsmc}\end{algorithm}
+
+\section{Resolution}\label{sec:res}
+Table~\ref{tab:res} lists the numerical parameters. The Knudsen number of the table is that of the free stream. Behind the shock the mean free path is about $0.44/\eta$ times smaller relative to the throat, so a cell that is fine in the free stream can be coarse inside the duct. Choosing the nearest of several partners reduces the effective cell size, because the mean separation of colliding molecules, and not the cell width, controls the numerical transport.
+
+\begin{table}[!htbp]\centering\caption{Numerical parameters of the pilot runs}\label{tab:res}\small
+\begin{tabular}{@{}lccccc@{}}\toprule$\Kn$&0.01&0.03&0.1&0.2&$\ge0.3$\\\midrule
+cell size $\Delta x/H$&0.0075--0.01&0.01&0.0125&0.025&0.033\\particles per cell, free stream&7--9&9&10&14&18--24\\
+domain $X/H$, $Y/H$&0.8, 1.25&0.8, 1.25&0.8, 1.25&2.4, 3&2.4, 3\\run time, units of $H/\sqrt{RT_\infty}$&4--7&5--9&5--10&9--18&9--18\\\bottomrule\end{tabular}\end{table}
+
+\section{Two Initial States}
+Whether an inlet starts depends on its history, so every geometry is computed twice (Figure~\ref{fig:init}). In the \emph{flowing} case the domain is filled with free stream at time zero, which is the most favourable start. In the \emph{blocked} case the duct is filled with stagnant gas at the density and total temperature behind a normal shock, which is close to the state supposed by Kantrowitz. If both runs reach the same steady flow the state is unique. If they do not, the geometry lies in the hysteresis region.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[node distance=5mm and 9mm]
+\node[bx](a){flowing:\\free stream everywhere};\node[bx,below=of a,draw=brick,fill=brick!6](b){blocked:\\stagnant shocked gas in duct};
+\node[bx,right=of a,yshift=-8.5mm,draw=mid,fill=paper](c){DSMC to steady\\capture $C$};
+\node[bx,right=14mm of c,yshift=8.5mm,draw=teal,fill=teal!7](d){same $C$: unique state\\$C\approx1$ started, $C<1$ unstarted};
+\node[bx,right=14mm of c,yshift=-8.5mm,draw=plum,fill=plum!7](e){different $C$:\\both states exist};
+\draw[->](a)--(c);\draw[->](b)--(c);\draw[->](c)--(d);\draw[->](c)--(e);
+\end{tikzpicture}
+\caption[The two-state test]{The two-state test applied at every point of the map.}\label{fig:init}\end{figure}
+
+\section{Continuum Methods}
+The boundary-layer equations of Section~\ref{sec:bl} are solved by implicit marching on 240 stretched points across the layer. In the main project a two-dimensional Navier--Stokes solver with slip walls will fill the range $10^{-4}<\Kn<10^{-2}$, where particle simulation is expensive and boundary-layer theory is approximate. It will extend the author's finite-volume shock solver \cite{KonduruShock2026}, which is at present inviscid.
+
+\section{Verification}\label{sec:verif}
+Each code was checked against a known result before use (Table~\ref{tab:verif}). The collisionless references, marked $\dagger$, come from a separate ray-tracing program that shares no code with the particle solver.
+\begin{table}[!htbp]\centering\caption{Verification of the pilot codes}\label{tab:verif}\small
+\begin{tabularx}{\linewidth}{@{}L{5.0cm}YL{2.0cm}L{2.0cm}@{}}\toprule\thd{Test}&\thd{Quantity}&\thd{Computed}&\thd{Exact}\\\midrule
+DSMC: gas at $M=3$ stopped by a wall&Density behind reflected shock&4.48&4.492\\
+&Temperature behind shock&3.84&3.831\\
+DSMC: collisionless inlet, $\eta=0.5$, hot, $\sigma=1$&Capture&0.586&0.586$^{\dagger}$\\
+\quad same, $\sigma=0.5$&Capture&0.773&0.768$^{\dagger}$\\
+\quad same, $\sigma=0.1$&Capture&0.948&0.945$^{\dagger}$\\
+Boundary layer: Blasius limit&$\delta^*\sqrt{\Rey_x}/x$&1.7208&1.7208\\
+Boundary layer: $M=6$, $C=\mathrm{Pr}=1$&$\delta^*\sqrt{\Rey_x}/x$&11.837&11.837\\\bottomrule\end{tabularx}\end{table}
+
+Figure~\ref{fig:verif} shows three of these checks. In (a) gas moving at Mach 3 is stopped by a wall and the reflected shock leaves it at the exact density. In (b) a box of gas with different temperatures along $x$, across $x$ and in rotation relaxes to a single temperature, the one that conserves energy; rotation relaxes more slowly, as the exchange probability of one fifth requires. In (c) the collisionless capture of the particle code is compared with the ray-tracing program over a range of throat ratios.
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{verif}
+\caption[Verification of the particle code]{Verification of the particle code. (a) Density behind a shock reflected from a wall at $x=1$; dashed: exact value. (b) Relaxation of a box of gas; dotted: equilibrium temperature. (c) Collisionless capture at Mach 6, hot wall; symbols: particle code, lines: ray tracing.}\label{fig:verif}\end{figure}
+
+\section{Approach to the Steady State}
+The capture of each run is recorded in time and averaged over the last quarter. The \emph{drift}, the difference between that average and the one over the preceding quarter, is reported with it. Figure~\ref{fig:hist} shows why both are needed. In (b) the flowing start holds a capture of 0.9 for two time units and then collapses. A run stopped at $t=2$ would have been classed as started. Several early runs of this pilot were misread in this way and were repeated with two to three times the duration.
+\begin{figure}[!htbp]\centering\includegraphics[width=.96\linewidth]{hist}
+\caption[History of capture from two initial states]{History of capture from the two initial states at $\Kn=0.03$, $\eta=0.5$. The cold inlet keeps two steady states. The hot inlet passes through a long transient and ends in one. Shading marks the averaging window.}\label{fig:hist}\end{figure}
+
+\section{Size of the Domain}\label{sec:domain}
+At high Knudsen number molecules reflected from the inlet travel far upstream before they collide. If the upstream boundary is too close, they leave the domain, their collisions with the oncoming stream are lost, and too much gas arrives at the entrance. The first series of this pilot placed the boundaries at $0.8H$ and $1.25H$ for all runs. Table~\ref{tab:domain} shows the effect at $\eta=0.5$. Up to $\Kn=0.1$ it is about 1\%. For hot walls at $\Kn\ge0.3$ it is 4 to 8\%, always in the direction of too much flow. All cases with $\Kn\ge0.2$ were therefore repeated with the boundaries at $2.4H$ and $3H$, and only the repeated values are used in this document. Moving the boundaries out again, to $5H$ and $6H$, changes the capture by 1\% or less. Collisionless runs are not affected.
+
+\begin{table}[!htbp]\centering\caption{Capture at $\eta=0.5$, $\Minf=6$, $\sigma=1$ for three domain sizes ($X/H$, $Y/H$)}\label{tab:domain}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule&\multicolumn{4}{c}{\thd{Hot wall}}&\multicolumn{2}{c}{\thd{Cold wall}}\\\cmidrule(lr){2-5}\cmidrule(l){6-7}$\Kn$&0.1&0.3&1&3&0.1&0.3\\\midrule
+0.8, 1.25&0.549&0.494&0.514&0.558&0.861&0.898\\2.4, 3&0.543&0.462&0.473&0.537&0.860&0.890\\5, 6&---&0.461&0.466&---&---&---\\\bottomrule\end{tabular}\end{table}
+
+\section{Statistical and Grid Uncertainty}\label{sec:uq}
+The hot-wall case at $\Kn=0.03$, $\eta=0.5$ was repeated on three grids with long runs. The capture is $0.6276$, $0.6279$ and $0.6279$ for cells of $0.015H$, $0.010H$ and $0.0075H$, with standard errors of $0.0015$ or less, so discretisation error is below the sampling error there. At $\Kn=0.01$ the cells are close to one free-stream mean free path and larger than the local one behind the shock, and the choice of near neighbours as collision partners only partly compensates. Those points carry the largest unquantified error, and repeating them is the first task of the main study.
+
+In the large domain at $\Kn=1$, cells of $0.02H$, $0.033H$ and $0.05H$ give $0.478$, $0.473$ and $0.473$, a spread of 1\%.
+
+Table~\ref{tab:budget} collects the error estimates. They are added linearly, because they are few and not independent. The result, 1 to 3\%, is the accuracy claimed for a single value of $\Dd$ in this proposal.
+\begin{table}[!htbp]\centering\caption{Error budget of a single pilot value of $\Dd$}\label{tab:budget}\small
+\begin{tabularx}{\linewidth}{@{}L{4.2cm}L{2.6cm}Y@{}}\toprule\thd{Source}&\thd{Size}&\thd{Basis}\\\midrule
+Sampling&0.2--0.4\%&scatter of the time history\\Remaining drift&$<1\%$&difference of the last two quarters; larger near the boundary\\Cell size and partner choice&$<1\%$ for $\Kn\ge0.03$&three grids at $\Kn=0.03$ and at $\Kn=1$\\&not known at 0.01&cells larger than the local mean free path\\Domain&$\le1\%$&two or three domains\\Collision model&not tested&one molecular model only\\\bottomrule\end{tabularx}\end{table}
+
+\section{Cost}\label{sec:cost}
+The cost of a particle run is the product of the number of molecules and the number of time steps. In two dimensions the first grows as $\Kn^{-2}$ when the cell follows the mean free path, and the second as $\Kn^{-1}$, so the cost rises as $\Kn^{-3}$. Halving the Knudsen number costs eight times more. The pilot runs took about one minute of one processor core at $\Kn\ge0.3$, two to four minutes at $0.03$ to $0.1$, and four to eight minutes at $0.01$, where the resolution was already reduced. A properly resolved run at $\Kn=0.001$ would take days on the same machine.
+
+This scaling decides the division of labour in the main study. The particle method covers $\Kn\ge0.01$. A Navier--Stokes solver with slip walls covers $\Kn\le0.01$. The two are compared at $0.01$, where the continuum breakdown parameter of Section~\ref{sec:study5} shows that the equations are valid everywhere except inside the shock, whose internal structure does not affect the flow behind it.
+
+The two-state test doubles the cost, and long transients near the boundary multiply it again. A large part of the time spent on the pilot went to runs whose only purpose was to establish that an earlier run had been too short.
+
+\section{Independent Verification}
+All the checks above were made by the author on the author's codes. The first task of the main study is therefore to repeat six inlet cases with SPARTA \cite{Plimpton2019}, an open-source code with a large user community. The cases are the four corners of the map ($\Kn=0.03$ and 0.3, cold and hot), and the two sides of the restart described in Chapter~\ref{ch:restart}. Agreement within 2\% in capture is required. If it is not reached, the discrepancy is resolved before any new case is computed.
+
+\section{What the Method Leaves Out}
+The gas is a single species with two rotational degrees of freedom. At Mach 6 and 8 the total temperature in flight exceeds the threshold at which nitrogen vibrates, and at Mach 10 oxygen dissociates behind the shock. Both effects lower the temperature behind the shock and change $\etaK$ itself. They are left out in order to isolate the effect of rarefaction, which has not been mapped even for the simplest gas.
+
+The wall follows Maxwell's model with one coefficient for momentum and energy. Real surfaces have different coefficients for the two (Section~\ref{sec:surf}), and lobed re-emission patterns that Maxwell's model does not describe. The main study repeats selected cases with separate coefficients.
+
+The flow is two-dimensional and is assumed symmetric about the axis. Unstarted inlets can oscillate and can lose symmetry. The half-domain excludes the second and damps the first.

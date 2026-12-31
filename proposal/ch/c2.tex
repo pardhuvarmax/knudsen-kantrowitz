@@ -1,0 +1,64 @@
+\chapter{Background and Research Gap}\label{ch:lit}
+\section{The Starting Limit in Continuum Flow}
+\first{T}{he argument} of Kantrowitz and Donaldson \cite{Kantrowitz1945} places a normal shock at the entrance and asks whether the shocked stream can pass the throat at sonic speed. Between this limit and the isentropic one an inlet may be started or unstarted for identical conditions, depending on its history. Started inlets have been taken well beyond the limit in tests at DLR \cite{Hohn2021}, and impulsive starting, bleed and movable cowls all exploit the overlap. Reviews of unstart \cite{Chang2017,ImDo2018} stress that a limit depending on Mach number alone cannot be universal.
+
+Corrections have been proposed. Flock and G\"ulhan \cite{Flock2019} modified the criterion for mixed-compression intakes and listed Reynolds number, wall-temperature ratio and boundary-layer state among the parameters that it omits. Tong et al.\ \cite{Tong2023} found a similarity law for the unstart boundary of two-dimensional inlets that includes unit Reynolds number and entrance boundary-layer thickness. Tang et al.\ \cite{Tang2023} studied self-starting when several unstarted modes exist. All of this work is at Reynolds numbers where the flow is a continuum.
+
+Wall temperature is known to affect \emph{unstart} in this range. Saha and Chakraborty \cite{Saha2012} lowered the Mach number of a started intake step by step in turbulent computations. It unstarted between Mach 4 and 3.5 with an adiabatic wall, where the hot layer separates at the entrance, but only between 3.2 and 3 with a wall at 300~K. Starting from the unstarted side was not computed. In a later study \cite{Saha2015} one intake at Mach 3.6 gave a started or an unstarted solution according to the initial field: the hysteresis sought here. Reynolds number had only a small effect in tests at DLR \cite{Hohn2012}. We found no report of these influences in rarefied gas.
+
+\section{Rarefied Inlet Flows}
+Scramjet inlets have been computed with the direct simulation Monte Carlo (DSMC) method. Zhang, Li and Mi \cite{Zhang2015} varied flight altitude and found that the interaction between shock and boundary layer moves forward with rarefaction and that the viscous layer grows until it is almost thicker than the duct. Gokul and Malaikannan \cite{Gokul2025} studied a stepped-ramp inlet at Mach 12 and a Knudsen number of 0.02. We could read both in abstract only; neither reports a starting limit.
+
+The closest precedent is the work of Jin et al.\ \cite{Jin2024}, who combined DSMC with experiments in a low-density hypersonic tunnel for a convergent--divergent nozzle facing the stream. The captured mass flow first \emph{rose} with Knudsen number to a maximum near $\Kn_\infty\approx0.2$, which they attribute to weaker blockage, then fell because of backflow to a minimum near $\Kn_\infty\approx10$, and rose again towards its free-molecular value. Their abstract does not treat the throat ratio at which the nozzle starts or the coexistence of two states.
+
+A recent application shows how close the problem is to practice. Klothakis, Nikolos and Theofilis \cite{Klothakis2026} computed a vehicle modelled on the X-51A at Mach 9 and 90\,km with the open-source DSMC code SPARTA \cite{Plimpton2019}. The wall was held at 300\,K with full accommodation, and the intake opening was 0.23\,m. The summary we could read reports the Knudsen number of the vehicle and a flow that stays supersonic around the inlet. It does not give a contraction ratio, compare it with a starting limit or vary the wall temperature. Based on the intake height the Knudsen number is close to 0.09, in the range where this proposal finds the largest effects. Section~\ref{sec:x51} applies the formula to that case.
+
+At the far end lie the intakes of air-breathing electric thrusters in very low orbit, which work in nearly free-molecular flow and are designed from transmission probabilities and surface scattering \cite{Zheng2022,Pessina2026}. Kantrowitz choking has no meaning there.
+
+\section{Choked Throats at Low Reynolds Number}
+An unstarted inlet is, from the throat's point of view, a critical nozzle fed by shocked gas. The discharge coefficient of small critical nozzles has been measured down to low Reynolds number by Tang and Fenn \cite{TangFenn1978}, and a study at NIST found that it is most sensitive to the wall thermal condition at the lowest Reynolds numbers \cite{Johnson1998}. Mahdavi and Roohi \cite{Mahdavi2026} show with DSMC that heating the wall of a rarefied micro-nozzle contracts the mass-carrying core and lowers the flow rate. We have not found this literature connected to inlet starting.
+
+A further classical result belongs here. In 1909 Knudsen \cite{Knudsen1909} observed that the normalised flow rate through a tube passes through a minimum when the mean free path is comparable with the diameter. The effect is reviewed with data by Sharipov and Seleznev \cite{Sharipov1998}. A valley in the starting limit may be the same effect in a new setting.
+
+\section{Slip and the Limits of the Continuum}
+Maxwell \cite{Maxwell1879} derived the slip of a gas along a wall in terms of the velocity gradient and the fraction of molecules scattered diffusely. Martin and Boyd \cite{Martin2006} computed the laminar boundary layer with slip and found reduced friction and a thinner layer. First-order slip loses accuracy inside the Knudsen layer \cite{Lockerby2005}, and continuum equations fail locally where flow gradients are steep on the scale of the mean free path \cite{Bird1970,Boyd1995}. Particle simulation \cite{Bird1994} does not have this limitation and is the reference method here.
+
+\section{What Is Known About Real Surfaces}\label{sec:surf}
+The accommodation coefficient $\sigma$ decides how much of the wall is felt by the gas, so its realistic range must be fixed before any result for smooth walls is used. Two kinds of measurement exist.
+
+\emph{Momentum.} Tangential momentum accommodation is inferred from flow rates in tubes and channels, spinning-rotor gauges and similar instruments. The survey of Agrawal and Prabhu \cite{AgrawalPrabhu2008} collects such data. Values for engineering surfaces are generally well above one half.
+
+\emph{Energy.} Trott et al.\ \cite{Trott2011} measured thermal accommodation between parallel plates. Without special cleaning they obtained values near 0.95 for argon, 0.85 for nitrogen and 0.45 for helium on most materials and finishes. Plasma cleaning lowered the nitrogen value by only about 0.05.
+
+Three consequences follow. For air on ordinary metal $\sigma$ is between about 0.8 and 1, and the diffuse results of this proposal are the relevant ones. Values of 0.5 and below need light gases, atomically clean surfaces or special coatings, and results for them are treated here as physics and not as design data. Finally, polishing does not make a wall specular: the relevant smoothness is molecular.
+
+\section{How the Limit Is Used in Practice}
+The starting limit enters engineering at four points, and each uses it at a different Knudsen number.
+
+\emph{Preliminary design.} The contraction ratio is chosen between the Kantrowitz and isentropic limits, with an empirical margin. The Knudsen number is of order $10^{-5}$ to $10^{-4}$, and rarefaction plays no part.
+
+\emph{Subscale testing.} A model one tenth or one hundredth of flight size is tested at a density set by the facility. In low-density tunnels the Knudsen number based on inlet height can exceed $10^{-2}$. If the model does not start, the question is whether the design or the facility is to blame.
+
+\emph{High-altitude flight.} Ascent and re-entry trajectories pass through altitudes at which $\Kn$ rises by a factor of ten every 15\,km or so (Figure~\ref{fig:alt}).
+
+\emph{Small devices.} Micro-thrusters, sampling probes and gas-collecting inlets operate at centimetre scale and below.
+
+A designer in any of the last three cases has at present one formula, valid at $\Kn=0$, and no estimate of its error. Supplying that estimate is the practical purpose of this work.
+
+\section{Summary of the Evidence}
+Table~\ref{tab:evid} sorts the work reviewed above by the influence studied and the regime in which it was studied. The first column is well filled. The other two are nearly empty, and the last row, on the coexistence of two states, is empty outside the continuum.
+
+\begin{table}[!htbp]\centering\caption{Influences on the capture and starting of inlets, and where each has been studied}\label{tab:evid}\small
+\begin{tabularx}{\linewidth}{@{}L{3.1cm}YYY@{}}\toprule\thd{Influence}&\thd{Continuum}&\thd{Slip and transitional}&\thd{Molecular}\\\midrule
+Mach number&starting limit \cite{Kantrowitz1945,Flock2019}&one Mach number per study \cite{Gokul2025,Klothakis2026}&little effect\\
+Reynolds or Knudsen number&similarity law for unstart \cite{Tong2023}; small effect in one test series \cite{Hohn2012}&capture of a nozzle \cite{Jin2024}; fields at fixed geometry \cite{Zhang2015}&transmission of intakes \cite{Zheng2022}\\
+Wall temperature&unstart \cite{Saha2012}&micro-nozzles only \cite{Mahdavi2026}&weak for fast streams\\
+Accommodation&no effect&slip on plates \cite{Martin2006}&central in intake design \cite{Pessina2026}\\
+Duct length&through the boundary layer&not studied for inlets&transmission\\
+Two states, history&well established \cite{Chang2017,ImDo2018,Tang2023,Saha2015}&\emph{no study found}&none exist\\\bottomrule\end{tabularx}\end{table}
+
+\section{Research Gap}
+\begin{keybox}{Statement of the Research Gap}
+The starting limit has been corrected for Reynolds number in continuum flow, and rarefied inlets have been computed at fixed geometry. In the literature we could search we found no study that maps the throat ratio at which an inlet \emph{starts} as a function of Knudsen number, none that measures how far started and unstarted states coexist as the gas is rarefied, and none that follows the known influence of wall temperature on unstart out of the continuum, or tests it on starting.
+\end{keybox}
+The gap is stated with care. The connection between the two numbers is not itself new: patents on low-pressure tube transport already discuss Knudsen number and the Kantrowitz limit together \cite{TubePatent}. Table~\ref{tab:gap} sets out what this project adds to each neighbour.

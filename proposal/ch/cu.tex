@@ -1,0 +1,66 @@
+\chapter{Using the Boundary}\label{ch:use}
+\first{T}{his chapter} applies the formula of Chapter~\ref{ch:formula} to flight, to wind tunnels and to one published configuration. The numbers illustrate use. They carry the uncertainty of the formula, about 5\% in $\etaKK$, and all the restrictions of Section~\ref{sec:blind} and the section on its failures.
+
+\section{Starting Limit Along an Ascent}
+With $\Kn$ from the standard atmosphere, the boundary becomes a curve against altitude for each size of inlet (Figure~\ref{fig:flight}). For a cold wall a one-metre inlet notices nothing below 80\,km. A one-centimetre inlet sees its limit fall slowly to 0.59 near 77\,km and then rise steeply as molecular losses set in. For a hot wall every inlet is penalised, and the smaller ones first: at 60\,km the limit is 0.65 for one metre, 0.67 for ten centimetres and 0.74 for one centimetre.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.95\linewidth]{flight}
+\caption[Starting limit against altitude]{Starting limit against altitude at Mach 6 for three inlet heights, diffuse walls, $\alpha=1$: (a) cold wall, (b) hot wall. Dotted: Kantrowitz limit.}\label{fig:flight}\end{figure}
+
+\section{Heat Soak}
+A vehicle that dwells at one condition heats up. Its Knudsen number is constant, its wall temperature is not. Figure~\ref{fig:soak} shows the consequence for an inlet designed with a throat ratio of 0.68, a margin of 7\% over the classical limit. At $\Kn=0.003$ the margin is sufficient up to the recovery temperature. At $\Kn=0.01$ it is used up when the wall reaches $0.64\,T_0$, at 0.03 when it reaches $0.48\,T_0$ and at 0.1 when it reaches $0.39\,T_0$.
+
+The inlet does not unstart at that moment, because the boundary concerns starting from the blocked state. But if it is unstarted for any other reason, by a manoeuvre or a combustion transient, it will not restart until the wall has cooled. The same inlet would have restarted without help early in the flight. An operational rule follows: \emph{restart capability should be assessed at the soaked wall temperature and not at the initial one.}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.74\linewidth]{soak}
+\caption[Starting limit against wall temperature]{Starting limit against wall temperature at four Knudsen numbers, $\Minf=6$, $\alpha=1$, $\sigma=1$. Dotted: Kantrowitz limit. Dashed: a design with 7\% margin. All curves meet near the neutral wall temperature.}\label{fig:soak}\end{figure}
+
+\section{A Chart for Wind Tunnels}
+A tunnel operator needs the smallest model for which rarefaction shifts the starting limit by less than a stated tolerance. For 5\% the formula gives a critical Knudsen number that depends on wall temperature alone, through $T_0$ and a wall at room temperature: $0.0039$ for $T_0=450$\,K, $0.011$ for 600\,K and $0.053$ for 800\,K. With the free-stream mean free path from the stagnation conditions, this becomes a line for each $T_0$ in Figure~\ref{fig:tunnel}.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.74\linewidth]{tunnel}
+\caption[Smallest model for a 5\% shift]{Smallest inlet height for which the starting limit is within 5\% of the classical value, at Mach 6 with a wall at 300\,K, $\sigma=1$, $\alpha=1$.}\label{fig:tunnel}\end{figure}
+
+At a stagnation pressure of 1\,bar the smallest heights are 2.3, 1.3 and 0.4\,mm, and at 0.1\,bar they are ten times larger. Conventional tunnels are thus safe, and low-density tunnels are not. The order of the lines is worth noting. A \emph{hotter} stream permits a \emph{smaller} model, because the wall is then closer to neutral. Heating the gas, usually done to avoid condensation, also reduces the error of a starting test.
+
+Two cautions apply. At Mach 6 and $T_0=450$\,K the free stream is at 55\,K, and nitrogen may condense in practice. And the comparison is with the classical limit; a turbulent or separated boundary layer on the model shifts the limit for reasons unrelated to rarefaction \cite{Saha2012,Flock2019}.
+
+\section{A Published Vehicle at 90 km}\label{sec:x51}
+Klothakis et al.\ \cite{Klothakis2026} computed an X-51A-like vehicle at Mach 9 and 90\,km with an intake opening of 0.23\,m and a wall at 300\,K. They did not ask whether the inlet would start by itself. The formula gives an estimate.
+
+The standard atmosphere gives $\lambda_\infty=2.0$\,cm, so $\Kn=0.086$ based on the opening. The total temperature is about 3200\,K for a perfect gas, so the wall is at $\tw=0.093$. The classical limit at Mach 9 is 0.616. Table~\ref{tab:x51} lists the boundary for three wall temperatures and a range of duct lengths, since the internal length is not given in the summary available to us.
+
+\begin{table}[!htbp]\centering\caption{Estimated starting limit $\etaKK$ for $\Minf=9$, $\Kn=0.086$, $\sigma=1$; the classical value is $0.616$}\label{tab:x51}\small
+\begin{tabular}{@{}lcccc@{}}\toprule&\multicolumn{4}{c}{\thd{Duct length} $\alpha$}\\\cmidrule(l){2-5}\thd{Wall}&1&2&4&8\\\midrule
+$\tw=0.093$ (300\,K)&0.57&0.55&0.52&0.48\\$\tw=0.3$ (960\,K)&0.63&0.64&0.64&0.65\\$\tw=0.5$ (1600\,K)&0.69&0.71&0.74&0.79\\\bottomrule\end{tabular}\end{table}
+
+With the wall at 300\,K the inlet is easier to start than the classical limit suggests, by 8 to 23\%. A wall at 1600\,K would make it harder by 12 to 28\%. The assumption of a 300\,K wall, a natural one in a first computation, is therefore not neutral for the question of starting: it is optimistic. Lengths above 2 lie outside the data of the fit, and at 3200\,K vibration and dissociation are not negligible, so the table shows a trend and not a prediction.
+
+\section{A Table for Designers}
+Table~\ref{tab:look} gives the boundary directly for diffuse walls at Mach 6. For another Mach number the entry is multiplied by $\etaK(\Minf)/0.634$, which is 1.06 at Mach 4, 0.98 at Mach 8 and 0.97 at Mach 10. Entries below 0.634 mean that starting is easier than the classical limit says. A dash means that no contracting inlet starts from the blocked state.
+\begin{table}[!htbp]\centering\caption{Starting limit $\etaKK$ from the formula, $\Minf=6$, $\sigma=1$}\label{tab:look}\small
+\begin{tabular}{@{}cccccccc@{}}\toprule&\multicolumn{7}{c}{$\Kn$}\\\cmidrule(l){2-8}$\tw$&0.001&0.003&0.01&0.03&0.1&0.3&1\\\midrule\multicolumn{8}{@{}l}{\emph{short duct}, $\alpha=1$}\\
+0.1&0.63&0.63&0.62&0.61&0.58&0.57&0.69\\
+0.2&0.63&0.63&0.63&0.63&0.62&0.62&0.74\\
+0.3&0.64&0.64&0.64&0.65&0.65&0.67&0.79\\
+0.4&0.64&0.65&0.65&0.67&0.68&0.71&0.83\\
+0.5&0.65&0.65&0.67&0.68&0.71&0.76&0.88\\
+0.6&0.65&0.66&0.68&0.70&0.74&0.80&0.91\\
+0.7&0.65&0.67&0.69&0.72&0.77&0.84&0.95\\
+0.8&0.66&0.67&0.70&0.74&0.80&0.88&0.98\\
+0.9&0.66&0.68&0.71&0.75&0.82&0.92&---\\
+\midrule\multicolumn{8}{@{}l}{\emph{long duct}, $\alpha=3$}\\
+0.2&0.63&0.63&0.63&0.62&0.61&0.59&0.70\\
+0.5&0.65&0.66&0.68&0.71&0.75&0.81&0.92\\
+0.9&0.67&0.70&0.75&0.82&0.92&---&---\\
+\bottomrule\end{tabular}\end{table}
+
+\section{Rules of Thumb}
+The results can be compressed into five statements for diffuse walls.
+\begin{enumerate}
+\item Rarefaction shifts the starting limit by 5\% at $\Kn\approx0.0015$ for a hot wall and leaves it unchanged for a wall at a quarter of the total temperature.
+\item Below that wall temperature thin air helps. Above it thin air hurts.
+\item The shift grows as the square root of duct length and Knudsen number.
+\item Mach number matters only through the classical limit.
+\item Above $\Kn\approx0.3$ the question changes from starting to transmission.
+\end{enumerate}

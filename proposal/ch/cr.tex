@@ -1,0 +1,71 @@
+\chapter{The Search for a Restart}\label{ch:restart}
+\section{The Question}
+\first{C}{an an inlet} that starts at low altitude fail to start higher up, and then start again higher still? This picture motivated the project. Chapter~\ref{ch:pilot} did not support it: with diffuse walls the flow rate recovers at high Knudsen number, but the inlet never regains the full stream. This chapter shows that the picture is nevertheless correct for a certain class of walls, and explains why.
+
+\section{Where to Look}
+Three conditions follow from the theory of Chapter~\ref{ch:theory}.
+
+\emph{The throat must be slightly wider than the Kantrowitz limit.} Since $\Dd\to1$ as $\Kn\to0$, an inlet with $\eta>\etaK$ starts at low enough Knudsen number. If $\eta$ is only a little larger, a modest loss is sufficient to prevent it later.
+
+\emph{There must be a loss at intermediate Knudsen number.} This needs a hot wall and a duct long enough for friction to act. A short duct loses too little.
+
+\emph{The loss must be recovered before the molecular limit.} By Proposition~\ref{prop:fm} capture at $\Kn\to\infty$ is below one for any contraction with diffuse reflection, and equation~\eqref{eq:P2} shows that it is close to one only if $\sigma$ is small. For $\eta=0.72$ and $\alpha=2$ the transmission is 0.91 at $\sigma=0.3$ and 0.74 at $\sigma=1$.
+
+The conditions on friction and on transmission pull in opposite directions: friction needs $\sigma>0$ and recovery needs $\sigma\ll1$. The proposal originally expected short ducts to be the best place to look. The argument above, and the first runs, showed that this was wrong. Long ducts are better, because friction grows with length while the transmission of a smooth duct hardly depends on it. The search was therefore made at $\alpha=2$, $\tw=0.875$ and $\sigma=0.3$, with $\eta=0.72$ and $0.75$.
+
+\section{The Result}
+Figure~\ref{fig:restart} shows the capture of the two inlets from both initial states. Consider $\eta=0.72$ and an inlet prepared in the blocked state.
+\begin{itemize}
+\item At $\Kn=0.01$ it starts. The shock is swallowed and the stored gas is discharged.
+\item At $\Kn=0.03$, 0.1, 0.2 and 0.3 it does not start. A steady detached shock remains and the capture is between 0.90 and 0.96. The same inlet prepared in the flowing state captures the full stream. Two states exist, and the blocked inlet is caught in the lower one.
+\item At $\Kn=0.4$ it starts again, and reaches the state of the flowing start.
+\item At $\Kn=0.5$ and above the two initial states lead to the same flow. The capture then declines slowly, from 0.98 to 0.92 at $\Kn=3$, by molecular losses that have nothing to do with starting.
+\end{itemize}
+The inlet with $\eta=0.75$ behaves in the same way with a narrower window: it starts at $\Kn=0.03$, fails at $0.1$ with a capture of 0.95, and starts again at $0.3$. A third inlet, shorter and narrower ($\alpha=1$, $\eta=0.66$), captures 0.91 at $\Kn=0.1$ and the full stream at 0.3. Its low-Knudsen side was not computed, but $\eta>\etaK$ ensures that it starts as $\Kn\to0$.
+
+\begin{keybox}{Result}
+In these computations a planar inlet of fixed geometry with smooth hot walls ($\sigma=0.3$, $\alpha=2$, $\Minf=6$) starts from the blocked state at low Knudsen number, fails to start over an interval around $\Kn=0.1$, and starts again at higher Knudsen number. This is an unstart--restart window.
+\end{keybox}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{restart}
+\caption[The restart window]{Capture of two inlets with smooth hot walls, $\sigma=0.3$, $\alpha=2$, $\tw=0.875$, $\Minf=6$. Where the filled symbols lie below the open ones, two states exist and the blocked inlet does not start. Bars at right: collisionless flow. Values above 1.03, which occur while stored gas is still being discharged, are drawn at 1.03.}\label{fig:restart}\end{figure}
+
+Figure~\ref{fig:window} shows the flow for $\eta=0.75$. In the window ($\Kn=0.1$) the blocked start leaves a subsonic duct behind a detached shock, while the flowing start keeps the core supersonic. At $\Kn=0.3$ the long run from the blocked start has cleared, and the two fields are alike.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{window}
+\caption[Flow inside and outside the restart window]{Mach number for $\eta=0.75$, $\sigma=0.3$, $\alpha=2$ at three Knudsen numbers, from the flowing start (top) and the blocked start (bottom). White line: $M=1$.}\label{fig:window}\end{figure}
+
+\section{Why the Window Opens and Closes}
+The window opens for the reason given in Chapter~\ref{ch:theory}. As $\Kn$ rises, layers on the long hot walls reduce the flow through the throat below what the stream supplies.
+
+It closes because of slip. At $\sigma=0.3$ the slip length is $\frac{2-\sigma}{\sigma}=5.7$ mean free paths. When $\Kn/\eta$ reaches a few tenths, the slip length exceeds the height of the throat, the walls exert little drag, and the gas moves almost as a plug. Figure~\ref{fig:mech}(a) shows this in the computed flow. On the smooth wall the gas next to the wall moves at 65\% of the axial velocity at $\Kn=0.1$ and at 81\% at 0.3. On the diffuse wall the figures are 30\% and 48\%. The discharge factor of the smooth duct stops falling between $\Kn=0.1$ and 0.3, where that of the diffuse one is still falling (Figure~\ref{fig:mech}b). When the conductance of the throat exceeds the supply, the blocked state has no steady solution and the inlet clears itself.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.9\linewidth]{mech}
+\caption[Slip and the closing of the window]{Why the window closes. (a) Velocity across the throat of blocked inlets with smooth and diffuse hot walls. (b) Discharge factor of the same inlets, as long as the blocked state exists.}\label{fig:mech}\end{figure}
+
+
+For diffuse walls the conductance rises too, but molecular losses of the same order accompany it and the recovery is not complete. The minimum of throughput is present in both cases. Whether it becomes a \emph{starting} window depends on whether the recovery passes the line $C=1$, and that is decided by $\sigma$.
+
+\section{Checks}
+The claim is unusual, so it was tested in five ways.
+
+\textbf{Duration.} The decisive cases were run to $t=45\,H/\sqrt{RT_\infty}$, up to nine times longer than the other runs. Figure~\ref{fig:long} shows the histories. At $\Kn=0.3$ the blocked state is steady: the capture is 0.916, and it does not change by more than 0.3\% over the second half of the run. At $\Kn=0.4$ the capture is 0.93 after five time units and then climbs slowly. It passes one at $t\approx30$, as the stored gas leaves, and settles at 0.99, the value of the flowing start. A run of ordinary length ended before this happened and gave 0.958, neither one state nor the other.
+
+\textbf{Random seed.} The case $\eta=0.75$, $\Kn=0.3$ was run with three seeds. All three cleared.
+
+\textbf{Domain.} All runs at $\Kn\ge0.2$ use the enlarged domain of Section~\ref{sec:domain}. The window had appeared first in the small domain and survived the change.
+
+\textbf{Cell size.} The two sides of the restart at $\eta=0.72$ were repeated with cells of $0.02H$ in place of $0.033H$. The capture at $\Kn=0.3$ is 0.919 against 0.916, and the inlet stays blocked. At $\Kn=0.4$ it clears and reaches 1.00.
+
+\textbf{Second geometry.} The window appears at two throat ratios with $\alpha=2$, narrower for the wider throat as the mechanism requires, and the restart itself also at $\alpha=1$.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.68\linewidth]{long}
+\caption[Long histories on both sides of the restart]{Capture against time for the inlet with $\eta=0.72$ from the blocked start, on both sides of the restart. The overshoot above one is the discharge of gas stored in the duct.}\label{fig:long}\end{figure}
+
+\section{How Smooth Must the Wall Be?}
+At $\sigma=1$ no window exists (Section~\ref{sec:valley}). At $\sigma=0.5$, with $\alpha=2$ and $\eta=0.8$, both initial states give the same flow at $\Kn=0.3$, 0.5 and 1, with captures of 0.86, 0.87 and 0.89. The flow rate recovers, but not to one. The limiting accommodation for a window therefore lies between 0.3 and 0.5 for this geometry.
+
+This is a severe condition. As Section~\ref{sec:surf} explained, nitrogen on ordinary metal has $\sigma$ between 0.8 and 1. A window would have to be sought with helium, for which thermal accommodation near 0.45 is measured on most surfaces, or with atomically smooth and clean walls. For air-breathing vehicles made of engineering materials the practical conclusion is the opposite of the exciting one: \emph{an inlet that has failed to start because the air is thin will not be rescued by thinner air.}
+
+\section{What Remains to Be Shown}
+The result comes from one code, written by the author. Maxwell's wall model is crudest at low accommodation, exactly where it matters here. The flow is two-dimensional, and the exhaust is a vacuum. Study 1 of Chapter~\ref{ch:studies} takes these points in order. Until the first is settled the window should be called a prediction.
