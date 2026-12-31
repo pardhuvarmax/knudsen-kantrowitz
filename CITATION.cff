@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "The Knudsen-Kantrowitz Boundary: Continuum-to-Rarefied Limits of Hypersonic Inlet Flows"
+type: software
+authors:
+  - family-names: Konduru
+    given-names: Pardhu Sri Rushi Varma
+    orcid: "https://orcid.org/0009-0005-3251-9944"
+repository-code: "https://github.com/pardhuvarmax/knudsen-kantrowitz"
+license: MIT
+date-released: "2026-12-31"
+keywords:
+  - rarefied gas dynamics
+  - direct simulation Monte Carlo
+  - hypersonic inlet
+  - inlet starting
+  - Kantrowitz limit
+  - Knudsen number
+abstract: >-
+  How the Kantrowitz starting limit of a contracting inlet moves with Knudsen number, wall temperature and
+  surface accommodation. Contains a two-dimensional particle solver, 389 runs with their inputs and
+  histories, a closed formula with a blind test, the figure scripts and a research proposal.

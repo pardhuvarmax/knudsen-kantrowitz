@@ -1,0 +1,18 @@
+# binaries, caches
+bin/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# solver output that can be recomputed (the fields used by the figures are in data/fields/*.fld.xz)
+data/runs/*.fld
+data/rerun*/
+data/domain_study/*.fld
+# LaTeX build products
+proposal/*.aux
+proposal/*.log
+proposal/*.out
+proposal/*.toc
+proposal/*.lof
+proposal/*.lot
+proposal/ch/*.aux
