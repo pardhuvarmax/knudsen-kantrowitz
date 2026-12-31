@@ -51,17 +51,25 @@ This repository asks how the limit moves as the Knudsen number rises. It holds a
 
 The boundary is the throat ratio at which the unstarted inlet can just pass the whole stream:
 
-$$\eta\,\mathcal{D}(M,\mathrm{Kn},\eta,\Lambda,\tau,\sigma)=\eta_K(M)$$
+```math
+\eta\,\mathcal{D}(M,\mathrm{Kn},\eta,\Lambda,\tau,\sigma)=\eta_K(M)
+```
 
 If 𝒟 > 1 the inlet starts more easily than the classical limit says. If 𝒟 < 1 it is harder.
 
 ## The formula
 
-$$\mathcal{D}=\frac{\mathcal{D}_v+z\,\mathcal{D}_m}{1+z},\qquad z=\left(\frac{\mathrm{Kn}}{0.80}\right)^2$$
+```math
+\mathcal{D}=\frac{\mathcal{D}_v+z\,\mathcal{D}_m}{1+z},\qquad z=\left(\frac{\mathrm{Kn}}{0.80}\right)^2
+```
 
-$$\mathcal{D}_v=\exp\left\{\frac{\sqrt{\Lambda\,\mathrm{Kn}}}{\eta}\left[0.23\,(1-\tau)-\frac{0.85\,\tau}{1+0.70\,\frac{2-\sigma}{\sigma}\sqrt{\mathrm{Kn}/\eta}}\right]\right\}$$
+```math
+\mathcal{D}_v=\exp\left\{\frac{\sqrt{\Lambda\,\mathrm{Kn}}}{\eta}\left[0.23\,(1-\tau)-\frac{0.85\,\tau}{1+0.70\,\frac{2-\sigma}{\sigma}\sqrt{\mathrm{Kn}/\eta}}\right]\right\}
+```
 
-$$\mathcal{D}_m=\eta_K\,\eta^{\,0.85\,\sigma-1}$$
+```math
+\mathcal{D}_m=\eta_K\,\eta^{\,0.85\,\sigma-1}
+```
 
 - **𝒟_v** is the viscous part. The first term in the bracket is the gain from cooling, the second is friction, which slip relieves.
 - **𝒟_m** is the molecular part, transmission without collisions.
