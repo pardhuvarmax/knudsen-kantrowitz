@@ -1,4 +1,4 @@
-<img src="arts/cover.webp" alt="Cover of The Knudsen-Kantrowitz Boundary" width="280">
+![arts-knudsen-kantrowitz](arts/banner.webp)
 
 # The Knudsen-Kantrowitz Boundary
 > Continuum-to-rarefied limits of hypersonic inlet flows: when can an inlet still swallow its shock as the air thins?
